@@ -1,0 +1,229 @@
+{
+ "atualizado": "2026-12-09",
+ "produtos": [
+  {
+   "h": "camiseta-crosswalk-stay-away-preta",
+   "n": "CAMISETA STAY AWAY PRETA",
+   "img": "https://acdn-us.mitiendanube.com/stores/001/542/925/products/stay-away-pretacostas-c20af8733a9995476017798293312801-640-0.webp",
+   "tipo": "camiseta",
+   "cor": "preto",
+   "est": "arte"
+  },
+  {
+   "h": "camiseta-crosswalk-stay-away-offwhite",
+   "n": "CAMISETA STAY AWAY OFFWHITE",
+   "img": "https://acdn-us.mitiendanube.com/stores/001/542/925/products/stay-away-offcostas-9e1995eb13f640fbb117798292967993-640-0.webp",
+   "tipo": "camiseta",
+   "cor": "claro",
+   "est": "arte"
+  },
+  {
+   "h": "moletom-tag-caqui",
+   "n": "MOLETOM TAG CAQUI",
+   "img": "https://acdn-us.mitiendanube.com/stores/001/542/925/products/moletom-caqui-site1-640c082e528746a1b416889343330213-640-0.webp",
+   "tipo": "moletom",
+   "cor": "claro",
+   "est": "arte"
+  },
+  {
+   "h": "camiseta-crosswalk-x-queijo-ralado-expressions-preta",
+   "n": "CAMISETA CROSSWALK X QUEIJO RALADO EXPRESSIONS PRETA",
+   "img": "https://acdn-us.mitiendanube.com/stores/001/542/925/products/qr-pretacostas-5067cada0c04a1a05617798292305429-640-0.webp",
+   "tipo": "camiseta",
+   "cor": "preto",
+   "est": "collab"
+  },
+  {
+   "h": "camiseta-crosswalk-x-queijo-ralado-expressions-azul-marinho",
+   "n": "CAMISETA CROSSWALK X QUEIJO RALADO EXPRESSIONS AZUL MARINHO",
+   "img": "https://acdn-us.mitiendanube.com/stores/001/542/925/products/qr-marinhocostas-474a94f9fd2552234f17798292018799-640-0.webp",
+   "tipo": "camiseta",
+   "cor": "cor",
+   "est": "collab"
+  },
+  {
+   "h": "shorts-tag-sarja-caqui",
+   "n": "SHORTS TAG SARJA AREIA",
+   "img": "https://acdn-us.mitiendanube.com/stores/001/542/925/products/bermuda-caqui-site-4b5065a48b2616089c17296093658981-640-0.webp",
+   "tipo": "shorts",
+   "cor": "claro",
+   "est": "arte"
+  },
+  {
+   "h": "camiseta-balanco-verde-musgo",
+   "n": "CAMISETA BALANÇO VERDE MUSGO",
+   "img": "https://acdn-us.mitiendanube.com/stores/001/542/925/products/balanco-musgofrente-aefa1f358dc7b24e2c17798291760692-640-0.webp",
+   "tipo": "camiseta",
+   "cor": "cor",
+   "est": "arte"
+  },
+  {
+   "h": "camiseta-balanco-preta",
+   "n": "CAMISETA BALANÇO PRETA",
+   "img": "https://acdn-us.mitiendanube.com/stores/001/542/925/products/balanco-pretafrente-a3f067564db06ec4c617798291556341-640-0.webp",
+   "tipo": "camiseta",
+   "cor": "preto",
+   "est": "arte"
+  },
+  {
+   "h": "camiseta-logo-preta",
+   "n": "CAMISETA LOGO PRETA",
+   "img": "https://acdn-us.mitiendanube.com/stores/001/542/925/products/logo-pretafrente-85100cd50acbef448917798291323750-640-0.webp",
+   "tipo": "camiseta",
+   "cor": "preto",
+   "est": "logo"
+  },
+  {
+   "h": "camiseta-equilibrio-marrom",
+   "n": "CAMISETA EQUILÍBRIO MARROM",
+   "img": "https://acdn-us.mitiendanube.com/stores/001/542/925/products/eq-marromcostas-a7002b1a98455658ef17798291043698-640-0.webp",
+   "tipo": "camiseta",
+   "cor": "cor",
+   "est": "arte"
+  },
+  {
+   "h": "camiseta-lampada-offwhite",
+   "n": "CAMISETA LÂMPADA OFFWHITE",
+   "img": "https://acdn-us.mitiendanube.com/stores/001/542/925/products/lampfrente-3c4fcb7910b3fd89df17798290716045-640-0.webp",
+   "tipo": "camiseta",
+   "cor": "claro",
+   "est": "arte"
+  },
+  {
+   "h": "camiseta-labirinto-preta",
+   "n": "CAMISETA LABIRINTO PRETA",
+   "img": "https://acdn-us.mitiendanube.com/stores/001/542/925/products/cabeca-pretacostas-444418da2eec1321fe17798290498137-640-0.webp",
+   "tipo": "camiseta",
+   "cor": "preto",
+   "est": "arte"
+  },
+  {
+   "h": "camiseta-labirinto-offwhite",
+   "n": "CAMISETA LABIRINTO OFFWHITE",
+   "img": "https://acdn-us.mitiendanube.com/stores/001/542/925/products/cabeca-offwhitecostas-96ce90f124ea76efe517798290018468-640-0.webp",
+   "tipo": "camiseta",
+   "cor": "claro",
+   "est": "arte"
+  },
+  {
+   "h": "baby-tee-refresh-preta",
+   "n": "BABY TEE REFRESH PRETA",
+   "img": "https://acdn-us.mitiendanube.com/stores/001/542/925/products/bbtee1pretafrente-84a370b47b2013f72817706741135632-640-0.webp",
+   "tipo": "baby",
+   "cor": "preto",
+   "est": "arte"
+  },
+  {
+   "h": "baby-tee-refresh-offwhite",
+   "n": "BABY TEE REFRESH OFFWHITE",
+   "img": "https://acdn-us.mitiendanube.com/stores/001/542/925/products/bbtee1offwhitefrente-0ecb494621d2b59ecf17706753772063-640-0.webp",
+   "tipo": "baby",
+   "cor": "claro",
+   "est": "arte"
+  },
+  {
+   "h": "camiseta-passe-por-isso-offwhite",
+   "n": "CAMISETA PASSE POR ISSO OFFWHITE",
+   "img": "https://acdn-us.mitiendanube.com/stores/001/542/925/products/ref1offwhitecostas-37c9e65a304ed4a02f17706802852462-640-0.webp",
+   "tipo": "camiseta",
+   "cor": "claro",
+   "est": "arte"
+  },
+  {
+   "h": "camiseta-passe-por-isso-preta",
+   "n": "CAMISETA PASSE POR ISSO PRETA",
+   "img": "https://acdn-us.mitiendanube.com/stores/001/542/925/products/ref1pretacostas-f2bd0f2cd7cb2216c517706807209409-640-0.webp",
+   "tipo": "camiseta",
+   "cor": "preto",
+   "est": "arte"
+  },
+  {
+   "h": "camiseta-studios-marrom",
+   "n": "CAMISETA STUDIOS MARROM",
+   "img": "https://acdn-us.mitiendanube.com/stores/001/542/925/products/ref3marromcostas-b25e0ae43ac3427d6d17706809762365-640-0.webp",
+   "tipo": "camiseta",
+   "cor": "cor",
+   "est": "logo"
+  },
+  {
+   "h": "camiseta-studios-offwhite",
+   "n": "CAMISETA STUDIOS OFFWHITE",
+   "img": "https://acdn-us.mitiendanube.com/stores/001/542/925/products/ref3offwhite2costas-f2890b603989a052fd17706815221492-640-0.webp",
+   "tipo": "camiseta",
+   "cor": "claro",
+   "est": "logo"
+  },
+  {
+   "h": "camiseta-studios-preta",
+   "n": "CAMISETA STUDIOS PRETA",
+   "img": "https://acdn-us.mitiendanube.com/stores/001/542/925/products/ref3pretacostas-3fcb6f330b6b62bf6117706817471077-640-0.webp",
+   "tipo": "camiseta",
+   "cor": "preto",
+   "est": "logo"
+  },
+  {
+   "h": "camiseta-studios-verde",
+   "n": "CAMISETA STUDIOS VERDE",
+   "img": "https://acdn-us.mitiendanube.com/stores/001/542/925/products/verde-musgocostas-b72134596882abdb0917714458787252-640-0.webp",
+   "tipo": "camiseta",
+   "cor": "cor",
+   "est": "logo"
+  },
+  {
+   "h": "camiseta-logobox-preta",
+   "n": "CAMISETA LOGOBOX PRETA",
+   "img": "https://acdn-us.mitiendanube.com/stores/001/542/925/products/ref5pretafrente-72d651bc8f4dde5a7817706827557585-640-0.webp",
+   "tipo": "camiseta",
+   "cor": "preto",
+   "est": "logo"
+  },
+  {
+   "h": "camiseta-snake-preta",
+   "n": "CAMISETA SNAKE PRETA",
+   "img": "https://acdn-us.mitiendanube.com/stores/001/542/925/products/ref8pretacostas2-297f9e2b20dc65bcc617706832570932-640-0.webp",
+   "tipo": "camiseta",
+   "cor": "preto",
+   "est": "arte"
+  },
+  {
+   "h": "camiseta-snake-offwhite",
+   "n": "CAMISETA SNAKE OFFWHITE",
+   "img": "https://acdn-us.mitiendanube.com/stores/001/542/925/products/ref8offwhitecostas2-27e1459e8ebe1bbe3517706834674194-640-0.webp",
+   "tipo": "camiseta",
+   "cor": "claro",
+   "est": "arte"
+  },
+  {
+   "h": "camiseta-crosswalk-x-pantera-ficamos-por-escolha-offwhite",
+   "n": "CAMISETA CROSSWALK X PANTERA FICAMOS POR ESCOLHA OFFWHITE",
+   "img": "https://acdn-us.mitiendanube.com/stores/001/542/925/products/camiseta-pantera-offwhitecostas-dd6be6928a2b4b783a17934923937733-640-0.webp",
+   "tipo": "camiseta",
+   "cor": "claro",
+   "est": "collab"
+  },
+  {
+   "h": "camiseta-crosswalk-x-pantera-ficamos-por-escolha-preta",
+   "n": "CAMISETA CROSSWALK X PANTERA FICAMOS POR ESCOLHA PRETA",
+   "img": "https://acdn-us.mitiendanube.com/stores/001/542/925/products/camiseta-panetra-pretacostas-b09abb687ed19cfa4917934943451855-640-0.webp",
+   "tipo": "camiseta",
+   "cor": "preto",
+   "est": "collab"
+  },
+  {
+   "h": "jersey-crosswalk-x-pantera",
+   "n": "JERSEY CROSSWALK X PANTERA OFFWHITE",
+   "img": "https://acdn-us.mitiendanube.com/stores/001/542/925/products/mockup-frente-jersey-pantero-70a82cc5132b6faa6a17934952113357-640-0.webp",
+   "tipo": "jersey",
+   "cor": "claro",
+   "est": "collab"
+  },
+  {
+   "h": "bone-6-panel-crosswalk-x-pantera-originais-de-ribeirao-preto-offwhite-vinho",
+   "n": "BONÉ SIX-PANEL CROSSWALK X PANTERA OFFWHITE/VINHO",
+   "img": "https://acdn-us.mitiendanube.com/stores/001/542/925/products/mockup-bona-pantero-frente-2187cb4ea443e9686317934956971378-640-0.webp",
+   "tipo": "bone",
+   "cor": "claro",
+   "est": "collab"
+  }
+ ]
+}

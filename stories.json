@@ -1,21 +1,117 @@
 {
   "produtos": {
     "baby-tee-refresh-preta": [
-      {"id": "amanda-baby-tee-refresh-preta", "nome": "Amanda"},
-      {"id": "beatris-baby-tee-refresh-preta", "nome": "Beatris"}
+      {
+        "id": "amanda-baby-tee-refresh-preta",
+        "nome": "Amanda"
+      },
+      {
+        "id": "beatris-baby-tee-refresh-preta",
+        "nome": "Beatris"
+      }
     ],
-    "camiseta-resilience-club-preta": [{"id": "dudu-resilience-club-preta", "nome": "Dudu"}],
-    "camiseta-snake-offwhite": [{"id": "gi-snake-offwhite", "nome": "Gi"}],
-    "camiseta-passe-por-isso-offwhite": [{"id": "passe-por-isso-offwhite", "nome": "Crosswalk"}],
-    "camiseta-studios-verde": [{"id": "studios-verde", "nome": "Crosswalk"}]
+    "camiseta-resilience-club-preta": [
+      {
+        "id": "dudu-resilience-club-preta",
+        "nome": "Dudu"
+      }
+    ],
+    "camiseta-snake-offwhite": [
+      {
+        "id": "gi-snake-offwhite",
+        "nome": "Gi"
+      }
+    ],
+    "camiseta-passe-por-isso-offwhite": [
+      {
+        "id": "passe-por-isso-offwhite",
+        "nome": "Crosswalk"
+      }
+    ],
+    "camiseta-studios-verde": [
+      {
+        "id": "studios-verde",
+        "nome": "Crosswalk"
+      }
+    ]
   },
   "home": [
-    {"id": "dudu-resilience-club-preta", "produto": "CAMISETA RESILIENCE CLUB PRETA", "link": "/produtos/camiseta-resilience-club-preta/"},
-    {"id": "amanda-baby-tee-refresh-preta", "produto": "BABY TEE REFRESH PRETA", "link": "/produtos/baby-tee-refresh-preta/"},
-    {"id": "gi-snake-offwhite", "produto": "CAMISETA SNAKE OFFWHITE", "link": "/produtos/camiseta-snake-offwhite/"},
-    {"id": "passe-por-isso-offwhite", "produto": "CAMISETA PASSE POR ISSO OFFWHITE", "link": "/produtos/camiseta-passe-por-isso-offwhite/"},
-    {"id": "studios-verde", "produto": "CAMISETA STUDIOS VERDE", "link": "/produtos/camiseta-studios-verde/"},
-    {"id": "beatris-baby-tee-refresh-preta", "produto": "BABY TEE REFRESH PRETA", "link": "/produtos/baby-tee-refresh-preta/"},
-    {"id": "gi-provador", "produto": "CAMISETAS CROSSWALK", "link": "/mais-vendidos/"}
+    {
+      "id": "dudu-resilience-club-preta",
+      "produto": "CAMISETA RESILIENCE CLUB PRETA",
+      "link": "/produtos/camiseta-resilience-club-preta/"
+    },
+    {
+      "id": "amanda-baby-tee-refresh-preta",
+      "produto": "BABY TEE REFRESH PRETA",
+      "link": "/produtos/baby-tee-refresh-preta/"
+    },
+    {
+      "id": "gi-snake-offwhite",
+      "produto": "CAMISETA SNAKE OFFWHITE",
+      "link": "/produtos/camiseta-snake-offwhite/"
+    },
+    {
+      "id": "passe-por-isso-offwhite",
+      "produto": "CAMISETA PASSE POR ISSO OFFWHITE",
+      "link": "/produtos/camiseta-passe-por-isso-offwhite/"
+    },
+    {
+      "id": "studios-verde",
+      "produto": "CAMISETA STUDIOS VERDE",
+      "link": "/produtos/camiseta-studios-verde/"
+    },
+    {
+      "id": "beatris-baby-tee-refresh-preta",
+      "produto": "BABY TEE REFRESH PRETA",
+      "link": "/produtos/baby-tee-refresh-preta/"
+    },
+    {
+      "id": "gi-provador",
+      "produto": "CAMISETAS CROSSWALK",
+      "link": "/mais-vendidos/"
+    }
+  ],
+  "lookbook": [
+    {
+      "foto": "fotos/yaul-06.jpg",
+      "produto": "CAMISETA RESILIENCE CLUB PRETA",
+      "link": "/produtos/camiseta-resilience-club-preta/"
+    },
+    {
+      "foto": "fotos/yaul-01.jpg",
+      "produto": "CAMISETA EQUILÍBRIO MARROM",
+      "link": "/produtos/camiseta-equilibrio-marrom/"
+    },
+    {
+      "foto": "fotos/yaul-09.jpg",
+      "produto": "CAMISETA RESILIENCE CLUB PRETA",
+      "link": "/produtos/camiseta-resilience-club-preta/"
+    },
+    {
+      "foto": "fotos/yaul-05.jpg",
+      "produto": "CAMISETA EQUILÍBRIO MARROM",
+      "link": "/produtos/camiseta-equilibrio-marrom/"
+    },
+    {
+      "foto": "fotos/yaul-11.jpg",
+      "produto": "CAMISETA RESILIENCE CLUB PRETA",
+      "link": "/produtos/camiseta-resilience-club-preta/"
+    },
+    {
+      "foto": "fotos/yaul-03.jpg",
+      "produto": "CAMISETA EQUILÍBRIO MARROM",
+      "link": "/produtos/camiseta-equilibrio-marrom/"
+    },
+    {
+      "foto": "fotos/yaul-08.jpg",
+      "produto": "CAMISETA RESILIENCE CLUB PRETA",
+      "link": "/produtos/camiseta-resilience-club-preta/"
+    },
+    {
+      "foto": "fotos/yaul-12.jpg",
+      "produto": "CAMISETA RESILIENCE CLUB PRETA",
+      "link": "/produtos/camiseta-resilience-club-preta/"
+    }
   ]
 }
