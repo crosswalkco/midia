@@ -12,7 +12,7 @@
     var ref=(document.body.innerText.match(/[OA] model[oa] (possui|tem|mede)[^.\n]{0,80}(veste|usa)[^.\n]{0,12}/i)||[''])[0];
     var base=16;if(ref){box.querySelector('.cwt-ref').textContent='Referência: '+ref.trim().replace(/\.$/,'')+'.';
       var mh=ref.match(/(\d)[,.](\d{2})\s*m/),mk=ref.match(/(\d{2,3})\s*kg/i),ms=ref.match(/(?:veste|usa)\s+(?:o\s+|tamanho\s+)?([A-Z]{1,4})\b/i);
-      if(mh&&mk&&ms){var mt=T.filter(function(x){return x.t===ms[1].toUpperCase()})[0];if(mt){var hm=+mh[1]*100+ +mh[2];base=mt.l-(0.6*+mk[1]+0.15*hm+25)/2;box.querySelector('.cwt-lg').textContent='Bem largo, como o modelo'}}}
+      if(mh&&mk&&ms){var mt=T.filter(function(x){return x.t===ms[1].toUpperCase()})[0];if(mt){var hm=+mh[1]*100+ +mh[2];base=mt.l-(0.6*+mk[1]+0.15*hm+25)/2;box.querySelector('.cwt-lg').textContent='Igual às fotos'}}}
     var pn=box.querySelector('.cwt-pn'),op=box.querySelector('.cwt-open'),res=box.querySelector('.cwt-res'),modo='corpo';
     op.addEventListener('click',function(){pn.hidden=!pn.hidden;op.setAttribute('aria-expanded',String(!pn.hidden))});
     [].forEach.call(box.querySelectorAll('.cwt-tab'),function(b){b.addEventListener('click',function(){modo=b.dataset.m;[].forEach.call(box.querySelectorAll('.cwt-tab'),function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',String(on))});[].forEach.call(box.querySelectorAll('.cwt-m'),function(m){m.hidden=m.dataset.m!==modo});res.textContent=''})});
