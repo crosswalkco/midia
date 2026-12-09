@@ -1,0 +1,21 @@
+{
+  "produtos": {
+    "baby-tee-refresh-preta": [
+      {"id": "amanda-baby-tee-refresh-preta", "nome": "Amanda"},
+      {"id": "beatris-baby-tee-refresh-preta", "nome": "Beatris"}
+    ],
+    "camiseta-resilience-club-preta": [{"id": "dudu-resilience-club-preta", "nome": "Dudu"}],
+    "camiseta-snake-offwhite": [{"id": "gi-snake-offwhite", "nome": "Gi"}],
+    "camiseta-passe-por-isso-offwhite": [{"id": "passe-por-isso-offwhite", "nome": "Crosswalk"}],
+    "camiseta-studios-verde": [{"id": "studios-verde", "nome": "Crosswalk"}]
+  },
+  "home": [
+    {"id": "dudu-resilience-club-preta", "produto": "CAMISETA RESILIENCE CLUB PRETA", "link": "/produtos/camiseta-resilience-club-preta/"},
+    {"id": "amanda-baby-tee-refresh-preta", "produto": "BABY TEE REFRESH PRETA", "link": "/produtos/baby-tee-refresh-preta/"},
+    {"id": "gi-snake-offwhite", "produto": "CAMISETA SNAKE OFFWHITE", "link": "/produtos/camiseta-snake-offwhite/"},
+    {"id": "passe-por-isso-offwhite", "produto": "CAMISETA PASSE POR ISSO OFFWHITE", "link": "/produtos/camiseta-passe-por-isso-offwhite/"},
+    {"id": "studios-verde", "produto": "CAMISETA STUDIOS VERDE", "link": "/produtos/camiseta-studios-verde/"},
+    {"id": "beatris-baby-tee-refresh-preta", "produto": "BABY TEE REFRESH PRETA", "link": "/produtos/baby-tee-refresh-preta/"},
+    {"id": "gi-provador", "produto": "CAMISETAS CROSSWALK", "link": "/mais-vendidos/"}
+  ]
+}
