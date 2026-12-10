@@ -8,7 +8,7 @@
   var B='https://crosswalkco.github.io/midia/';
   var GRUPO='https://chat.whatsapp.com/BMZgE0JbO2F7TgbvWREKIf';
   var ZAP='https://wa.me/5516992422331?text='+encodeURIComponent('Oi! Vim pela página Seja um membro e tenho uma dúvida:');
-  var FOTOS=['fotos/quiz-new-beginnings.jpg','fotos/ig/DfLGIXNmDF8.jpg','fotos/ig/DfYRQtbkT9h.jpg','fotos/ig/Dfcj7GYmPxE.jpg'];
+  var FOTOS=['fotos/real-membro-1.jpg','fotos/real-membro-2.jpg','fotos/real-membro-3.jpg','fotos/real-quiz-trator.jpg']; /* fotos reais de ensaio (Drive) */
   var css=document.createElement('style');css.textContent=[
 '.cwm-hide{display:none!important}',
 '.cwm{--ink:#1A1A1A;--cream:#E9E4D4;--paper:#F6F3EA;--red:#B51F1F;color:var(--ink);font-family:inherit;-webkit-font-smoothing:antialiased}',
@@ -19,7 +19,7 @@
 '.cwm-k{font-size:12px;letter-spacing:.18em;font-weight:700;color:#E8A08F;margin:0}',
 '.cwm h1{font-size:clamp(34px,5.4vw,68px);line-height:.98;letter-spacing:-.01em;margin:0;font-weight:800;text-transform:uppercase}',
 '.cwm-sub{font-size:clamp(15px,1.4vw,18px);line-height:1.5;opacity:.85;margin:0;max-width:34em}',
-'.cwm-img{background:#333 center/cover no-repeat;min-height:320px}',
+'.cwm-img{background:#333 center 25%/cover no-repeat;min-height:320px}',
 '.cwm-form{display:flex;flex-direction:column;gap:10px;max-width:460px;margin-top:6px}',
 '.cwm-form .r{display:flex;gap:8px;flex-wrap:wrap}',
 '.cwm-form input{flex:1 1 220px;height:52px;border:1.5px solid rgba(233,228,212,.35);background:rgba(255,255,255,.06);color:inherit;padding:0 16px;font:inherit;font-size:16px;border-radius:0;outline:none}',
@@ -50,7 +50,7 @@
 '.cwm-steps li{counter-increment:s;font-size:15px;line-height:1.5;opacity:.9}',
 '.cwm-steps li:before{content:counter(s);display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1.5px solid var(--cream);border-radius:50%;font-weight:800;margin-bottom:14px}',
 '.cwm-steps li b{display:block;font-size:17px;text-transform:uppercase;margin-bottom:4px}',
-'.cwm-gal{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}',
+'.cwm-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}',
 '.cwm-gal div{aspect-ratio:4/5;background:#ddd center/cover no-repeat}',
 '.cwm-faq details{border-bottom:1px solid rgba(0,0,0,.12);padding:18px 0}',
 '.cwm-faq summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:16px}',
@@ -65,7 +65,7 @@
 '.cwm-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(26,26,26,.96);transform:translateY(110%);transition:transform .25s}',
 '.cwm-bar.on{transform:none}',
 '.cwm-bar .cwm-btn{flex:1;height:48px;padding:0 12px;font-size:13px}',
-'@media(max-width:820px){.cwm-hero{grid-template-columns:1fr}.cwm-img{order:-1;min-height:34vh}.cwm-ben,.cwm-steps ol{grid-template-columns:1fr}.cwm-ben div{padding:20px 18px;display:grid;grid-template-columns:36px 1fr;column-gap:12px}.cwm-ben i{grid-row:span 2;margin:0;font-size:26px}.cwm-ben b{margin-bottom:4px}.cwm-gal{grid-template-columns:repeat(2,1fr)}.cwm-bar{display:flex}.cwm-form .cwm-btn{width:100%}}'
+'@media(max-width:820px){.cwm-hero{grid-template-columns:1fr}.cwm-img{order:-1;min-height:34vh}.cwm-ben,.cwm-steps ol{grid-template-columns:1fr}.cwm-ben div{padding:20px 18px;display:grid;grid-template-columns:36px 1fr;column-gap:12px}.cwm-ben i{grid-row:span 2;margin:0;font-size:26px}.cwm-ben b{margin-bottom:4px}.cwm-gal{grid-template-columns:repeat(3,1fr)}.cwm-bar{display:flex}.cwm-form .cwm-btn{width:100%}}'
   ].join('\n');document.head.appendChild(css);
 
   function monta(){
@@ -74,14 +74,14 @@
     var r=document.createElement('div');r.className='cwm';
     var form='<form class="cwm-form" novalidate><div class="r"><input type="email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" aria-label="Seu e-mail" required><button type="submit" class="cwm-btn">QUERO SER MEMBRO</button></div><input type="tel" name="zap" placeholder="WhatsApp com DDD (opcional)" autocomplete="tel" aria-label="WhatsApp (opcional)" inputmode="tel"><input type="text" name="winnie-pooh" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;height:0;width:0;padding:0;border:0" aria-hidden="true"><p class="cwm-err" aria-live="polite"></p><p class="cwm-mini">É grátis. Sem spam: só lançamentos, promoções e eventos. Dá para sair quando quiser.</p></form>';
     r.innerHTML=
-    '<section class="cwm-hero"><div class="cwm-hero-in"><p class="cwm-k">GRUPO DE MEMBROS CROSSWALK · GRÁTIS</p><h1>Chegue antes de todo mundo.</h1><p class="cwm-sub">Membros ficam sabendo dos drops primeiro, recebem brindes e promoções que não aparecem no site e participam dos eventos e bastidores da marca.</p><div class="cwm-slot">'+form+'</div><ul class="cwm-proof"><li>Acesso antecipado</li><li>Promoções só para membros</li><li>Eventos e bastidores</li></ul></div><div class="cwm-img" style="background-image:url('+B+FOTOS[0]+')" role="img" aria-label="Crosswalk New Beginnings"></div></section>'+
+    '<section class="cwm-hero"><div class="cwm-hero-in"><p class="cwm-k">GRUPO DE MEMBROS CROSSWALK · GRÁTIS</p><h1>Chegue antes de todo mundo.</h1><p class="cwm-sub">Membros ficam sabendo dos drops primeiro, recebem brindes e promoções que não aparecem no site e participam dos eventos e bastidores da marca.</p><div class="cwm-slot">'+form+'</div><ul class="cwm-proof"><li>Acesso antecipado</li><li>Promoções só para membros</li><li>Eventos e bastidores</li></ul></div><div class="cwm-img" style="background-image:url('+B+FOTOS[0]+')" role="img" aria-label="Ensaio Crosswalk"></div></section>'+
     '<section class="cwm-sec"><h2 class="cwm-h2">O que você ganha sendo membro</h2><div class="cwm-ben">'+
       '<div><i>⚡</i><b>Acesso antecipado</b><p>Os lançamentos chegam primeiro para os membros, antes de abrir para todo mundo. Você escolhe com a grade completa.</p></div>'+
       '<div><i>🎁</i><b>Brindes e promoções</b><p>Cupons, brindes e condições que são só do grupo e não aparecem no site nem no Instagram.</p></div>'+
       '<div><i>📸</i><b>Eventos e bastidores</b><p>Convites para eventos, prévias das próximas peças e os bastidores das coleções.</p></div>'+
     '</div><div class="cwm-cta-row"><a href="#cwm-top" class="cwm-btn cwm-go">QUERO SER MEMBRO</a><a href="'+ZAP+'" target="_blank" rel="noopener" class="cwm-btn alt cwm-duv">TIRAR DÚVIDAS NO WHATSAPP</a></div></section>'+
     '<section class="cwm-steps"><div class="cwm-sec"><h2 class="cwm-h2">Como funciona</h2><ol><li><b>Deixe seu e-mail</b>Leva 10 segundos, aqui em cima.</li><li><b>Entre no grupo</b>Logo depois aparece o botão do grupo de membros no WhatsApp.</li><li><b>Receba primeiro</b>Drops, promoções e convites chegam antes para você.</li></ol><div class="cwm-cta-row"><a href="#cwm-top" class="cwm-btn cwm-go">COMEÇAR AGORA</a></div></div></section>'+
-    '<section class="cwm-gal">'+FOTOS.slice(1).concat(FOTOS[0]).map(function(f){return '<div style="background-image:url('+B+f+')"></div>'}).join('')+'</section>'+
+    '<section class="cwm-gal">'+FOTOS.slice(1).map(function(f){return '<div style="background-image:url('+B+f+')"></div>'}).join('')+'</section>'+
     '<section class="cwm-sec cwm-faq"><h2 class="cwm-h2">Dúvidas frequentes</h2>'+
       '<details><summary>É pago?</summary><p>Não. Ser membro da Crosswalk é de graça.</p></details>'+
       '<details><summary>Preciso já ter comprado na loja?</summary><p>Não. Qualquer pessoa pode entrar.</p></details>'+
