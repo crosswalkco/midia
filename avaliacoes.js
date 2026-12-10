@@ -10,8 +10,8 @@
 (function(){
   if(window.__cwav)return;window.__cwav=1;
   /* ---- CONFIGURAÇÃO: preencher com os links do Nathan ---- */
-  var FORM='';   /* link do formulário Tally, ex.: https://tally.so/r/abc123 */
-  var CSV='';    /* link CSV da aba "Publicadas" (Arquivo > Compartilhar > Publicar na Web > CSV) */
+  var FORM='https://tally.so/r/8Nd1gx';   /* link do formulário Tally, ex.: https://tally.so/r/abc123 */
+  var CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vRWAK5ufTSZOiK8JOuiFRRF99TZuem4ckfRxtaXdC2uCf4pc2eCa1lnSu6jGjCMZ0Ewq__VEoVHHCQb/pub?gid=815458197&single=true&output=csv';    /* link CSV da aba "Publicadas" (Arquivo > Compartilhar > Publicar na Web > CSV) */
   /* -------------------------------------------------------- */
   var B='https://crosswalkco.github.io/midia/';
   var m=location.pathname.match(/\/produtos\/([^\/?#]+)/),home=document.getElementById('cwav-home');if(!m&&!home)return;
