@@ -7,6 +7,9 @@
    ========================================================================== */
 (function(){
   if(window.__cwav)return;window.__cwav=1;
+  /* Trava: os exemplos só aparecem na prévia do rascunho (faixa #draft-bar). Num tema publicado nada é mostrado. */
+  var n=0;(function espera(){if(document.getElementById('draft-bar'))return desenha();if(++n<40)setTimeout(espera,250)})();
+function desenha(){
   var B='https://crosswalkco.github.io/midia/';
   /* ---- DADOS FICTÍCIOS (EXEMPLO) ---- */
   var EXEMPLO=[
@@ -108,4 +111,5 @@
   root.addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(!b)return;lb.querySelector('img').src=B+b.dataset.f;lb.hidden=false});
   lb.addEventListener('click',function(e){if(e.target!==lb.querySelector('img'))lb.hidden=true});
   render();
+}
 })();
