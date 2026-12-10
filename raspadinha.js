@@ -1,42 +1,116 @@
-/* Raspadinha de cupom da Crosswalk. Para desligar no site, remova a seção 'Raspadinha' do tema. */
-(function(){if(document.getElementById('cwr2'))return;var w=document.createElement('div');w.innerHTML="<div class=\"cwr2\" id=\"cwr2\" hidden role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"cwr2-t\">\n  <div class=\"cwr2-box\">\n    <button type=\"button\" class=\"cwr2-x\" aria-label=\"Fechar\">&#10005;</button>\n    <div class=\"cwr2-s1\">\n      <p class=\"cwr2-k\">PRIMEIRA COMPRA</p>\n      <h2 id=\"cwr2-t\">RASPE E GANHE</h2>\n      <p class=\"cwr2-d\">Deixe seu e-mail e WhatsApp para liberar a raspadinha e descobrir o seu desconto.</p>\n      <form class=\"cwr2-f\" novalidate>\n        <label>E-mail<input type=\"email\" name=\"email\" required autocomplete=\"email\" placeholder=\"seuemail@exemplo.com\"></label>\n        <label>WhatsApp<input type=\"tel\" name=\"whats\" required autocomplete=\"tel\" inputmode=\"tel\" placeholder=\"(16) 99999-9999\"></label>\n        <div class=\"cwr2-hp\" aria-hidden=\"true\"><input type=\"text\" name=\"winnie-pooh\" tabindex=\"-1\" autocomplete=\"off\"></div>\n        <p class=\"cwr2-err\" aria-live=\"polite\"></p>\n        <button type=\"submit\" class=\"cwr2-b\">LIBERAR RASPADINHA</button>\n        <p class=\"cwr2-lg\">Ao enviar, você aceita receber novidades e ofertas da Crosswalk por e-mail e WhatsApp. Dá para sair quando quiser.</p>\n      </form>\n    </div>\n    <div class=\"cwr2-s2\" hidden>\n      <p class=\"cwr2-k\">AGORA É COM VOCÊ</p>\n      <h2>RASPE AQUI</h2>\n      <div class=\"cwr2-card\"><div class=\"cwr2-prize\"><b>10% OFF</b><span>cupom <strong>PRIMEIRA10</strong></span></div><canvas class=\"cwr2-cv\" aria-label=\"Área para raspar\"></canvas></div>\n      <div class=\"cwr2-done\" hidden><button type=\"button\" class=\"cwr2-b cwr2-copy\">COPIAR CUPOM PRIMEIRA10</button><p class=\"cwr2-lg\">Válido na primeira compra. Use no carrinho ou no checkout.</p></div>\n      <button type=\"button\" class=\"cwr2-skip\">Revelar sem raspar</button>\n    </div>\n  </div>\n</div>\n<style>\n.cwr2{position:fixed;inset:0;z-index:99997;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}\n.cwr2[hidden],.cwr2 [hidden]{display:none!important}\n.cwr2-box{position:relative;background:#fff;color:#1A1A1A;width:min(420px,100%);max-height:94vh;overflow:auto;padding:30px 24px 22px;text-align:center}\n.cwr2-x{position:absolute;top:6px;right:6px;background:none;border:0;font-size:20px;cursor:pointer;padding:8px;color:#1A1A1A}\n.cwr2-k{margin:0;font-size:11px;letter-spacing:.16em;color:#B51F1F;font-weight:700}\n.cwr2-box h2{margin:6px 0 8px;font-size:30px}\n.cwr2-d{margin:0 0 16px;font-size:14px;color:#444}\n.cwr2-f{display:grid;gap:10px;text-align:left}\n.cwr2-f label{display:grid;gap:4px;font-size:12px;font-weight:600}\n.cwr2-f input{padding:11px 12px;border:1px solid #bbb;font:inherit;font-size:15px;font-weight:400;width:100%;box-sizing:border-box}\n.cwr2-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}\n.cwr2-err{margin:0;color:#B51F1F;font-size:12px;min-height:0}\n.cwr2-b{background:#1A1A1A;color:#E9E4D4;border:0;padding:14px;font:inherit;font-weight:700;letter-spacing:.06em;cursor:pointer;width:100%}\n.cwr2-b[disabled]{opacity:.6}\n.cwr2-lg{margin:6px 0 0;font-size:11px;color:#777;text-align:center}\n.cwr2-card{position:relative;width:100%;aspect-ratio:16/9;margin:14px 0 12px;touch-action:none;user-select:none}\n.cwr2-prize{position:absolute;inset:0;background:#B51F1F;color:#fff;display:grid;place-content:center;gap:6px}\n.cwr2-prize b{font-size:44px;line-height:1}.cwr2-prize span{font-size:14px;letter-spacing:.04em}\n.cwr2-cv{position:absolute;inset:0;width:100%;height:100%;cursor:grab}\n.cwr2-skip{background:none;border:0;text-decoration:underline;font:inherit;font-size:12px;color:#777;cursor:pointer;margin-top:8px}\n</style>";while(w.firstChild)document.body.appendChild(w.firstChild);})();
+/* Raspadinha de cupom da Crosswalk (rodada 2).
+   - Aparece depois de 6 s (ou ao rolar até a metade). Se a pessoa fechar, volta depois de HORAS_VOLTA horas.
+   - Pede só o e-mail (vai para a newsletter da Nuvemshop).
+   - Prêmio aleatório de 5% a 15% (tabela PESOS). Cada valor é um cupom RASPA5 ... RASPA15 (só primeira compra).
+   - O cupom é aplicado sozinho pelo link nativo da Nuvemshop /discount/CODIGO (vale quando a pessoa põe algo no carrinho).
+   - Depois de raspar: botão para o WhatsApp da marca entrar no grupo de membros.
+   Para desligar no site, remova as seções 'Raspadinha' do tema. */
 (function(){
-  var ov=document.getElementById('cwr2');if(!ov||window.__cwr2)return;window.__cwr2=1;
-  var K='cw_rasp',now=Date.now(),st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
-  if(st.ok||(st.fechou&&now-st.fechou<14*864e5))return;
+  if(window.__cwr3)return;window.__cwr3=1;
+  var HORAS_VOLTA=6, ESPERA_MS=6000;
+  var WHATS='5516992422331', MSG_WHATS='Quero fazer parte do grupo de membros e garantir benefícios';
+  var PESOS={5:18,6:14,7:12,8:12,9:10,10:10,11:7,12:6,13:5,14:3,15:3};
+  var FOTO='https://crosswalkco.github.io/midia/fotos/ig/DfajMFhkQMd.jpg';
+  var K='cw_rasp3',st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+  function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
   if(/\/(checkout|carrinho|cart|account|conta)/.test(location.pathname))return;
+  try{var velho=JSON.parse(localStorage.getItem('cw_rasp')||'{}');if(velho.ok&&!st.p)return}catch(e){} /* já se cadastrou na versão 1 */
+  function sorteia(){var t=0,k,r;for(k in PESOS)t+=PESOS[k];r=Math.random()*t;for(k in PESOS){r-=PESOS[k];if(r<0)return +k}return 5}
+  function codigo(p){return 'RASPA'+p}
+  function aplica(p){try{fetch('/discount/'+codigo(p),{credentials:'include',redirect:'follow'}).catch(function(){})}catch(e){}}
+  var css=document.createElement('style');css.textContent=[
+'.cwr3{position:fixed;inset:0;z-index:99997;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px}',
+'.cwr3[hidden],.cwr3 [hidden],.cwr3-pill[hidden]{display:none!important}',
+'.cwr3-box{position:relative;display:grid;grid-template-columns:1fr 1.15fr;background:#111;color:#F1EEE3;width:min(760px,100%);max-height:94vh;overflow:auto}',
+'.cwr3-img{background:#222 center/cover no-repeat;min-height:420px}',
+'@media (max-width:640px){.cwr3-box{grid-template-columns:1fr}.cwr3-img{min-height:0;height:130px;background-position:center 30%}}',
+'.cwr3-in{padding:30px 26px 22px;display:flex;flex-direction:column;justify-content:center}',
+'.cwr3-x{position:absolute;top:4px;right:4px;background:none;border:0;font-size:20px;cursor:pointer;padding:10px;color:#F1EEE3;z-index:2}',
+'.cwr3-k{margin:0;font-size:11px;letter-spacing:.18em;color:#E0473C;font-weight:700}',
+'.cwr3 h2{margin:8px 0 8px;font-size:32px;line-height:1.02;color:#F1EEE3;letter-spacing:.01em}',
+'.cwr3-d{margin:0 0 16px;font-size:14px;color:#cfcabd}',
+'.cwr3-f{display:grid;gap:10px}',
+'.cwr3-f input{padding:13px 12px;border:1px solid #555;background:#1b1b1b;color:#F1EEE3;font:inherit;font-size:15px;width:100%;box-sizing:border-box}',
+'.cwr3-f input:focus{outline:2px solid #E0473C;outline-offset:0}',
+'.cwr3-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}',
+'.cwr3-err{margin:0;color:#ff8a80;font-size:12px}',
+'.cwr3-b{display:block;text-align:center;text-decoration:none;background:#B51F1F;color:#fff;border:0;padding:15px;font:inherit;font-weight:700;letter-spacing:.07em;cursor:pointer;width:100%;box-sizing:border-box}',
+'.cwr3-b[disabled]{opacity:.6}',
+'.cwr3-wa{background:#25D366;color:#0b2914;display:flex;align-items:center;justify-content:center;gap:8px}',
+'.cwr3-wa svg{width:18px;height:18px}',
+'.cwr3-lg{margin:8px 0 0;font-size:11px;color:#8d887c}',
+'.cwr3-card{position:relative;width:100%;aspect-ratio:16/8;margin:6px 0 12px;touch-action:none;user-select:none}',
+'.cwr3-prize{position:absolute;inset:0;background:#F1EEE3;color:#111;display:grid;place-content:center;gap:4px;text-align:center}',
+'.cwr3-prize b{font-size:52px;line-height:1;color:#B51F1F}.cwr3-prize span{font-size:13px;letter-spacing:.06em}',
+'.cwr3-cv{position:absolute;inset:0;width:100%;height:100%;cursor:grab}',
+'.cwr3-cod{display:flex;justify-content:space-between;align-items:center;border:1px dashed #777;padding:10px 12px;margin:0 0 6px;font-size:13px}',
+'.cwr3-cod strong{font-size:17px;letter-spacing:.12em}',
+'.cwr3-cod button{background:none;border:0;color:#F1EEE3;text-decoration:underline;cursor:pointer;font:inherit;font-size:12px}',
+'.cwr3-ok{margin:0 0 14px;font-size:12.5px;color:#9be3a8}',
+'.cwr3-skip{background:none;border:0;text-decoration:underline;font:inherit;font-size:12px;color:#8d887c;cursor:pointer;margin-top:8px;align-self:center}',
+'.cwr3-pill{position:fixed;left:14px;bottom:14px;z-index:9990;display:flex;align-items:center;gap:8px;background:#111;color:#F1EEE3;border:0;padding:10px 14px;font:inherit;font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}',
+'.cwr3-pill b{color:#E0473C}'
+].join('\n');document.head.appendChild(css);
+  var WA='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg>';
+  var waHref='https://wa.me/'+WHATS+'?text='+encodeURIComponent(MSG_WHATS);
+  var ov=document.createElement('div');ov.className='cwr3';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','cwr3-t');
+  ov.innerHTML='<div class="cwr3-box"><div class="cwr3-img" style="background-image:url('+FOTO+')" aria-hidden="true"></div><div class="cwr3-in">'+
+    '<button type="button" class="cwr3-x" aria-label="Fechar">&#10005;</button>'+
+    '<div class="cwr3-s1"><p class="cwr3-k">PRIMEIRA COMPRA</p><h2 id="cwr3-t">RASPE E GANHE ATÉ 15% OFF</h2><p class="cwr3-d">Deixe seu e-mail para liberar a raspadinha. O desconto já entra no seu carrinho.</p>'+
+      '<form class="cwr3-f" novalidate><input type="email" name="email" required autocomplete="email" placeholder="seuemail@exemplo.com" aria-label="Seu e-mail">'+
+      '<div class="cwr3-hp" aria-hidden="true"><input type="text" name="winnie-pooh" tabindex="-1" autocomplete="off"></div><p class="cwr3-err" aria-live="polite"></p>'+
+      '<button type="submit" class="cwr3-b">LIBERAR RASPADINHA</button><p class="cwr3-lg">Ao enviar, você aceita receber novidades da Crosswalk por e-mail. Dá para sair quando quiser.</p></form></div>'+
+    '<div class="cwr3-s2" hidden><p class="cwr3-k">AGORA É COM VOCÊ</p><h2>RASPE AQUI</h2>'+
+      '<div class="cwr3-card"><div class="cwr3-prize"><b class="cwr3-pv"></b><span>NA SUA PRIMEIRA COMPRA</span></div><canvas class="cwr3-cv" aria-label="Área para raspar"></canvas></div>'+
+      '<div class="cwr3-done" hidden><div class="cwr3-cod"><span>Cupom <strong class="cwr3-cc"></strong></span><button type="button" class="cwr3-copy">copiar</button></div>'+
+      '<p class="cwr3-ok">✓ Já aplicamos no seu carrinho. É só escolher as peças.</p>'+
+      '<a class="cwr3-b cwr3-wa" target="_blank" rel="noopener" href="'+waHref+'">'+WA+'ENTRAR NO GRUPO DE MEMBROS</a>'+
+      '<p class="cwr3-lg">No grupo: acesso antecipado aos lançamentos e benefícios exclusivos.</p></div>'+
+      '<button type="button" class="cwr3-skip">Revelar sem raspar</button></div>'+
+    '</div></div>';
   document.body.appendChild(ov);
-  function save(o){try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
+  var pill=document.createElement('button');pill.type='button';pill.className='cwr3-pill';pill.hidden=true;document.body.appendChild(pill);
+  function mostraPill(){if(!st.p||st.semPill)return;pill.innerHTML='SEU CUPOM: <b>'+st.p+'% OFF</b>';pill.hidden=false}
+  pill.addEventListener('click',function(){pill.hidden=true;ov.hidden=false;etapa2(true)});
   var shown=false;function show(){if(shown)return;shown=true;ov.hidden=false;var i=ov.querySelector('input[name=email]');setTimeout(function(){i&&i.focus()},50)}
-  function close(){ov.hidden=true;if(!st.ok)save({fechou:Date.now()})}
-  setTimeout(show,12000);
-  window.addEventListener('scroll',function on(){if(window.scrollY>(document.body.scrollHeight-innerHeight)*0.45){window.removeEventListener('scroll',on);setTimeout(show,800)}},{passive:true});
-  ov.querySelector('.cwr2-x').addEventListener('click',close);
+  function close(){ov.hidden=true;if(st.p){mostraPill()}else{st.fechou=Date.now();save()}}
+  ov.querySelector('.cwr3-x').addEventListener('click',close);
   ov.addEventListener('click',function(e){if(e.target===ov)close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)close()});
-  var f=ov.querySelector('.cwr2-f'),err=ov.querySelector('.cwr2-err'),wa=f.querySelector('input[name=whats]');
-  wa.addEventListener('input',function(){var d=wa.value.replace(/\D/g,'').slice(0,11);wa.value=d.length>6?'('+d.slice(0,2)+') '+d.slice(2,d.length-4)+'-'+d.slice(-4):d.length>2?'('+d.slice(0,2)+') '+d.slice(2):d});
+  if(st.p){mostraPill();return}
+  if(st.fechou&&Date.now()-st.fechou<HORAS_VOLTA*36e5)return;
+  setTimeout(show,ESPERA_MS);
+  window.addEventListener('scroll',function on(){if(window.scrollY>(document.body.scrollHeight-innerHeight)*0.45){window.removeEventListener('scroll',on);setTimeout(show,800)}},{passive:true});
+  var f=ov.querySelector('.cwr3-f'),err=ov.querySelector('.cwr3-err');
   f.addEventListener('submit',function(e){e.preventDefault();
-    var em=f.email.value.trim(),w=wa.value.replace(/\D/g,'');
+    var em=f.email.value.trim();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.textContent='Confira o seu e-mail.';return}
-    if(w.length<10){err.textContent='Confira o seu WhatsApp com DDD.';return}
-    err.textContent='';var b=f.querySelector('.cwr2-b');b.disabled=true;b.textContent='ENVIANDO...';
-    var fd=new URLSearchParams({email:em,'winnie-pooh':f['winnie-pooh'].value,name:'Raspadinha do site',message:'Raspadinha do site · WhatsApp: '+wa.value+' · página: '+location.pathname,type:'newsletter',contact:'Enviar'});
-    fetch('/',{method:'POST',body:fd,headers:{'Content-Type':'application/x-www-form-urlencoded'},credentials:'same-origin'}).catch(function(){}).then(function(){st={ok:Date.now()};save(st);etapa2()});
+    err.textContent='';var b=f.querySelector('.cwr3-b');b.disabled=true;b.textContent='ENVIANDO...';
+    var p=sorteia();
+    var fd=new URLSearchParams({email:em,'winnie-pooh':f['winnie-pooh'].value,name:'Raspadinha do site',message:'Raspadinha do site · prêmio '+p+'% ('+codigo(p)+') · página: '+location.pathname,type:'newsletter',contact:'Enviar'});
+    fetch('/',{method:'POST',body:fd,headers:{'Content-Type':'application/x-www-form-urlencoded'},credentials:'same-origin'}).catch(function(){}).then(function(){st={p:p,em:Date.now()};save();aplica(p);etapa2(false)});
   });
-  function etapa2(){ov.querySelector('.cwr2-s1').hidden=true;ov.querySelector('.cwr2-s2').hidden=false;
-    var cv=ov.querySelector('.cwr2-cv'),card=ov.querySelector('.cwr2-card'),r=card.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+  var montado=false;
+  function etapa2(jaRaspou){
+    ov.querySelector('.cwr3-s1').hidden=true;ov.querySelector('.cwr3-s2').hidden=false;
+    ov.querySelector('.cwr3-pv').textContent=st.p+'% OFF';ov.querySelector('.cwr3-cc').textContent=codigo(st.p);
+    if(jaRaspou||st.raspou){revelaJa();return}
+    if(montado)return;montado=true;
+    var cv=ov.querySelector('.cwr3-cv'),card=ov.querySelector('.cwr3-card'),r=card.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
     cv.width=r.width*dpr;cv.height=r.height*dpr;var c=cv.getContext('2d');c.scale(dpr,dpr);
-    c.fillStyle='#C9C4B8';c.fillRect(0,0,r.width,r.height);c.fillStyle='#1A1A1A';c.font='700 15px sans-serif';c.textAlign='center';c.fillText('RASPE COM O DEDO OU O MOUSE',r.width/2,r.height/2+5);
-    for(var i=0;i<140;i++){c.fillStyle='rgba(255,255,255,'+(Math.random()*.25)+')';c.fillRect(Math.random()*r.width,Math.random()*r.height,2,2)}
+    var gr=c.createLinearGradient(0,0,r.width,r.height);gr.addColorStop(0,'#8a8a8a');gr.addColorStop(.5,'#d6d3cc');gr.addColorStop(1,'#7d7d7d');
+    c.fillStyle=gr;c.fillRect(0,0,r.width,r.height);c.fillStyle='#111';c.font='700 14px sans-serif';c.textAlign='center';c.fillText('RASPE COM O DEDO OU O MOUSE',r.width/2,r.height/2+5);
+    for(var i=0;i<160;i++){c.fillStyle='rgba(255,255,255,'+(Math.random()*.3)+')';c.fillRect(Math.random()*r.width,Math.random()*r.height,2,2)}
     c.globalCompositeOperation='destination-out';var down=false,feito=false,n=0;
     function pt(e){var b=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return[t.clientX-b.left,t.clientY-b.top]}
     function risca(e){if(!down||feito)return;e.preventDefault();var p=pt(e);c.beginPath();c.arc(p[0],p[1],22,0,Math.PI*2);c.fill();if(++n%12===0)confere()}
     function confere(){var d=c.getImageData(0,0,cv.width,cv.height).data,v=0,tot=0;for(var i=3;i<d.length;i+=64){tot++;if(d[i]===0)v++}if(v/tot>0.5)revela()}
-    function revela(){if(feito)return;feito=true;cv.style.transition='opacity .4s';cv.style.opacity='0';setTimeout(function(){cv.remove()},450);ov.querySelector('.cwr2-done').hidden=false;ov.querySelector('.cwr2-skip').hidden=true}
+    function revela(){if(feito)return;feito=true;cv.style.transition='opacity .4s';cv.style.opacity='0';setTimeout(function(){cv.remove()},450);fim()}
     cv.addEventListener('pointerdown',function(e){down=true;risca(e)});cv.addEventListener('pointermove',risca);window.addEventListener('pointerup',function(){down=false});
     cv.addEventListener('touchmove',function(e){risca(e)},{passive:false});
-    ov.querySelector('.cwr2-skip').addEventListener('click',revela);
-    ov.querySelector('.cwr2-copy').addEventListener('click',function(){var b=this;var ok=function(){b.textContent='CUPOM COPIADO!'};if(navigator.clipboard)navigator.clipboard.writeText('PRIMEIRA10').then(ok,ok);else ok()});
+    ov.querySelector('.cwr3-skip').addEventListener('click',revela);
   }
+  function revelaJa(){var cv=ov.querySelector('.cwr3-cv');if(cv)cv.remove();fim()}
+  function fim(){st.raspou=1;save();ov.querySelector('.cwr3-done').hidden=false;ov.querySelector('.cwr3-skip').hidden=true}
+  ov.querySelector('.cwr3-copy').addEventListener('click',function(){var b=this,ok=function(){b.textContent='copiado!'};if(navigator.clipboard)navigator.clipboard.writeText(codigo(st.p)).then(ok,ok);else ok()});
 })();

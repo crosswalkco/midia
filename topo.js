@@ -1,0 +1,105 @@
+/* Topo da Crosswalk (rodada 2), carregado em todas as páginas pela seção 'cw_topo' do cabeçalho:
+   1) barra de avisos em destaque, correndo (substitui a barra de avisos padrão, que ficou oculta);
+   2) brinde: barra de progresso até BRINDE_MIN no topo, no carrinho e na página de produto;
+   3) logo com animação 3D.
+   ATENÇÃO: o valor e o brinde abaixo são só TEXTO. Quem dá o brinde de verdade é a promoção da loja
+   (Marketing > Promoções). Os dois precisam combinar antes de publicar o tema. */
+(function(){
+  if(window.__cwTopo)return;window.__cwTopo=1;
+  var BRINDE_MIN=599, BRINDE_NOME='UMA CAMISETA SORTIDA GRÁTIS';
+  var AVISOS=[
+    ['🎁 '+BRINDE_NOME+' NAS COMPRAS ACIMA DE R$599',''],
+    ['FRETE FIXO R$9,90 PARA TODO O BRASIL',''],
+    ['PRIMEIRA COMPRA? RASPE E GANHE ATÉ 15% OFF',''],
+    ['SEJA MEMBRO: ACESSO ANTECIPADO AOS DROPS ↗','/seja-um-membro/']
+  ];
+  function brl(v){return 'R$'+v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+  var css=document.createElement('style');css.textContent=[
+/* barra de avisos */
+'.cwtp{position:relative;z-index:5;background:#B51F1F;color:#F4EEDF;overflow:hidden;font-weight:800;letter-spacing:.09em;font-size:13px;line-height:1;text-transform:uppercase}',
+'.cwtp-tr{display:flex;width:max-content;animation:cwtp-run 38s linear infinite}',
+'.cwtp:hover .cwtp-tr{animation-play-state:paused}',
+'.cwtp-it{display:flex;align-items:center;gap:22px;padding:13px 22px;white-space:nowrap}',
+'.cwtp-it a{color:inherit;text-decoration:none}.cwtp-it a:hover{text-decoration:underline}',
+'.cwtp-dot{width:6px;height:6px;background:#F4EEDF;transform:rotate(45deg);flex:none}',
+'@keyframes cwtp-run{to{transform:translateX(-50%)}}',
+'@media (max-width:600px){.cwtp{font-size:11.5px}.cwtp-it{padding:11px 16px;gap:16px}}',
+/* progresso do brinde no topo */
+'.cwtg{background:#1A1A1A;color:#F4EEDF;font-size:12px;letter-spacing:.05em;text-align:center;padding:8px 16px 0;font-weight:600}',
+'.cwtg[hidden]{display:none}',
+'.cwtg b{color:#fff}.cwtg-bar{height:4px;background:#3a3a3a;margin:8px -16px 0}.cwtg-bar i{display:block;height:100%;background:#E0473C;transition:width .5s}',
+/* bloco de brinde (carrinho e produto) */
+'.cwgb{border:1px solid #1A1A1A;padding:12px 14px;margin:8px 0;background:#F4F1EA;color:#1A1A1A;font-size:13px;line-height:1.35}',
+'.cwgb-t{display:flex;gap:10px;align-items:flex-start}.cwgb-t svg{flex:none;width:22px;height:22px;color:#B51F1F}',
+'.cwgb strong{letter-spacing:.02em}',
+'.cwgb-bar{position:relative;height:8px;background:#ddd8cc;margin:10px 0 4px;border-radius:4px;overflow:hidden}',
+'.cwgb-bar i{position:absolute;left:0;top:0;bottom:0;background:#B51F1F;border-radius:4px;transition:width .5s}',
+'.cwgb-l{display:flex;justify-content:space-between;font-size:11px;color:#666}',
+'.cwgb.ok{background:#1A1A1A;color:#F4EEDF;border-color:#1A1A1A}.cwgb.ok .cwgb-bar{background:#444}.cwgb.ok .cwgb-bar i{background:#4caf50}.cwgb.ok .cwgb-l{color:#bbb}.cwgb.ok svg{color:#4caf50}',
+'.cart-summary-gift-promotion-bar,[data-store="product-gift-promotion"]{display:none!important}',
+/* logo 3D */
+'.cwlg{display:inline-block;perspective:700px;line-height:0}',
+'.cwlg-in{position:relative;display:inline-block;transform-style:preserve-3d;animation:cwlg-turn 9s cubic-bezier(.65,0,.35,1) infinite;transition:transform .2s}',
+'.cwlg-in img{display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden}',
+'.cwlg-in .cwlg-l{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:brightness(0) saturate(100%) invert(16%) sepia(78%) saturate(4200%) hue-rotate(352deg) brightness(.8);opacity:.9;pointer-events:none}',
+'.cwlg-in .cwlg-b{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:rotateY(180deg) translateZ(4px);pointer-events:none}',
+'.cwlg:hover .cwlg-in{animation-play-state:paused}',
+'@keyframes cwlg-turn{0%,62%{transform:rotateY(0) rotateX(0)}70%{transform:rotateY(-14deg) rotateX(6deg)}86%{transform:rotateY(180deg) rotateX(-4deg)}94%,100%{transform:rotateY(360deg) rotateX(0)}}',
+'@media (prefers-reduced-motion:reduce){.cwtp-tr,.cwlg-in{animation:none}}'
+].join('\n');document.head.appendChild(css);
+  var GIFT='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 7h-2.2A3 3 0 0 0 12 3.8 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zm-6-2a1 1 0 1 1 0 2h-1V6a1 1 0 0 1 1-1zM9 5a1 1 0 0 1 1 1v1H9a1 1 0 0 1 0-2zM5 9h6v1H5zm1 3h5v7H6zm7 7v-7h5v7zm6-9h-6V9h6z"/></svg>';
+  function ready(f){if(document.readyState!=='loading')f();else document.addEventListener('DOMContentLoaded',f)}
+  function subtotal(){var v=null;try{if(window.LS&&LS.cart&&typeof LS.cart.subtotal==='number')v=LS.cart.subtotal/100}catch(e){}
+    if(v===null){var e=document.querySelector('.js-cart-subtotal[data-priceraw]');if(e)v=(+e.getAttribute('data-priceraw')||0)/100}return v||0}
+  function precoProduto(){var e=document.querySelector('[data-store^="product-price"] .js-price-display, .js-price-display');if(!e)return 0;var raw=e.getAttribute('data-product-price');if(raw)return +raw/100;var m=(e.textContent||'').replace(/\./g,'').match(/(\d+),(\d{2})/);return m?+(m[1]+'.'+m[2]):0}
+  ready(function(){
+    /* 1) barra de avisos */
+    var wrap=document.querySelector('.sticky-header-wrapper')||document.querySelector('header');
+    if(wrap&&!document.querySelector('.cwtp')){
+      var bar=document.createElement('div');bar.className='cwtp';bar.setAttribute('role','region');bar.setAttribute('aria-label','Avisos');
+      var tr=document.createElement('div');tr.className='cwtp-tr';
+      for(var r=0;r<2;r++){var it=document.createElement('div');it.className='cwtp-it';if(r)it.setAttribute('aria-hidden','true');
+        for(var k=0;k<3;k++)AVISOS.forEach(function(a){var x=a[1]?document.createElement('a'):document.createElement('span');x.textContent=a[0];if(a[1]){x.href=a[1];if(r)x.tabIndex=-1}it.appendChild(x);var d=document.createElement('i');d.className='cwtp-dot';it.appendChild(d)});
+        tr.appendChild(it)}
+      bar.appendChild(tr);
+      var g=document.createElement('div');g.className='cwtg';g.hidden=true;g.setAttribute('aria-live','polite');g.innerHTML='<span class="cwtg-t"></span><div class="cwtg-bar"><i></i></div>';
+      wrap.insertBefore(g,wrap.firstChild);wrap.insertBefore(bar,wrap.firstChild);
+    }
+    /* 3) logo 3D */
+    [].forEach.call(document.querySelectorAll('header .logo-img'),function(img){
+      if(img.closest('.cwlg'))return;var w=document.createElement('span');w.className='cwlg';var inr=document.createElement('span');inr.className='cwlg-in';
+      img.parentNode.insertBefore(w,img);w.appendChild(inr);inr.appendChild(img);img.loading='eager';
+      for(var i=1;i<=4;i++){var l=img.cloneNode();l.removeAttribute('srcset');l.src=img.currentSrc||img.src;l.className='cwlg-l';l.alt='';l.setAttribute('aria-hidden','true');l.style.transform='translateZ(-'+i+'px)';inr.insertBefore(l,img)}
+      var b=img.cloneNode();b.removeAttribute('srcset');b.src=img.currentSrc||img.src;b.className='cwlg-b';b.alt='';b.setAttribute('aria-hidden','true');inr.appendChild(b);
+      img.style.transform='translateZ(1px)';
+      w.addEventListener('pointermove',function(e){var r=w.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;inr.style.transform='rotateY('+(x*28)+'deg) rotateX('+(-y*22)+'deg)'});
+      w.addEventListener('pointerleave',function(){inr.style.transform=''});
+    });
+    /* 2) brinde */
+    function bloco(sub,extra){var falta=Math.max(0,BRINDE_MIN-sub),pct=Math.min(100,sub/BRINDE_MIN*100),ok=falta<=0;
+      var t=ok?'<strong>Você ganhou '+BRINDE_NOME.toLowerCase()+'!</strong> Ela vai junto no seu pedido.'
+        :(extra?extra:'')+'Faltam <strong>'+brl(falta)+'</strong> para você ganhar <strong>'+BRINDE_NOME.toLowerCase()+'</strong>.';
+      return {ok:ok,pct:pct,html:'<div class="cwgb-t">'+GIFT+'<div>'+t+'</div></div><div class="cwgb-bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+BRINDE_MIN+'" aria-valuenow="'+Math.round(Math.min(sub,BRINDE_MIN))+'"><i style="width:'+pct+'%"></i></div><div class="cwgb-l"><span>'+brl(Math.min(sub,BRINDE_MIN))+'</span><span>'+brl(BRINDE_MIN)+' = brinde</span></div>'}}
+    function pinta(el,b){el.className='cwgb'+(b.ok?' ok':'');if(el.__h!==b.html){el.innerHTML=b.html;el.__h=b.html}}
+    var ultimo=-1;
+    function atualiza(){
+      var sub=subtotal();
+      /* topo */
+      var g=document.querySelector('.cwtg');if(g){if(sub>0){g.hidden=false;var falta=BRINDE_MIN-sub;g.querySelector('.cwtg-t').innerHTML=falta>0?'Faltam <b>'+brl(falta)+'</b> para ganhar '+BRINDE_NOME.toLowerCase():'🎉 Você ganhou '+BRINDE_NOME.toLowerCase()+'!';g.querySelector('.cwtg-bar i').style.width=Math.min(100,sub/BRINDE_MIN*100)+'%'}else g.hidden=true}
+      /* carrinho (gaveta e página) */
+      [].forEach.call(document.querySelectorAll('.cart-row'),function(row){var el=row.querySelector('.cwgb');if(!el){el=document.createElement('div');row.insertBefore(el,row.firstChild)}
+        if(sub>0){el.style.display='';pinta(el,bloco(sub))}else el.style.display='none'});
+      /* produto */
+      var form=document.querySelector('[data-store^="product-form"]')||document.querySelector('.js-product-form');
+      if(form&&window.LS&&LS.template==='product'){var pe=document.querySelector('.cwgb-prod');
+        if(!pe){pe=document.createElement('div');pe.className='cwgb cwgb-prod';var alvo=document.querySelector('[data-store="product-gift-promotion"]');(alvo&&alvo.parentNode?alvo.parentNode:form.parentNode).insertBefore(pe,alvo||form)}
+        var pp=precoProduto(),comEsta=sub+pp;
+        var b=sub>=BRINDE_MIN?bloco(sub):bloco(sub,'Compras acima de <strong>'+brl(BRINDE_MIN)+'</strong> ganham '+BRINDE_NOME.toLowerCase()+'. '+(sub>0?'':''));
+        if(sub<BRINDE_MIN&&pp>0){b=bloco(sub,'Compras acima de <strong>'+brl(BRINDE_MIN)+'</strong> ganham '+BRINDE_NOME.toLowerCase()+'. ');
+          b.html=b.html.replace(/Faltam <strong>[^<]+<\/strong>[^.]*\./,comEsta>=BRINDE_MIN?'Com esta peça no carrinho, <strong>você já ganha o brinde</strong>.':(sub>0?'Faltam <strong>'+brl(BRINDE_MIN-sub)+'</strong>; com esta peça, faltariam '+brl(BRINDE_MIN-comEsta)+'.':'Com esta peça, faltariam <strong>'+brl(BRINDE_MIN-comEsta)+'</strong>.'))}
+        pinta(pe,b)}
+    }
+    atualiza();setInterval(function(){var s=subtotal();if(s!==ultimo){ultimo=s;atualiza()}},700);
+    document.addEventListener('click',function(){setTimeout(atualiza,1200)},true);
+  });
+})();

@@ -3,35 +3,35 @@
     "baby-tee-refresh-preta": [
       {
         "id": "amanda-baby-tee-refresh-preta",
-        "nome": "Amanda"
+        "arroba": ""
       },
       {
         "id": "beatris-baby-tee-refresh-preta",
-        "nome": "Beatris"
+        "arroba": ""
       }
     ],
     "camiseta-resilience-club-preta": [
       {
         "id": "dudu-resilience-club-preta",
-        "nome": "Dudu"
+        "arroba": ""
       }
     ],
     "camiseta-snake-offwhite": [
       {
         "id": "gi-snake-offwhite",
-        "nome": "Gi"
+        "arroba": ""
       }
     ],
     "camiseta-passe-por-isso-offwhite": [
       {
         "id": "passe-por-isso-offwhite",
-        "nome": "Crosswalk"
+        "arroba": "crosswalk_co"
       }
     ],
     "camiseta-studios-verde": [
       {
         "id": "studios-verde",
-        "nome": "Crosswalk"
+        "arroba": "crosswalk_co"
       }
     ]
   },
@@ -39,32 +39,38 @@
     {
       "id": "dudu-resilience-club-preta",
       "produto": "CAMISETA RESILIENCE CLUB PRETA",
-      "link": "/produtos/camiseta-resilience-club-preta/"
+      "link": "/produtos/camiseta-resilience-club-preta/",
+      "h": "camiseta-resilience-club-preta"
     },
     {
       "id": "amanda-baby-tee-refresh-preta",
       "produto": "BABY TEE REFRESH PRETA",
-      "link": "/produtos/baby-tee-refresh-preta/"
+      "link": "/produtos/baby-tee-refresh-preta/",
+      "h": "baby-tee-refresh-preta"
     },
     {
       "id": "gi-snake-offwhite",
       "produto": "CAMISETA SNAKE OFFWHITE",
-      "link": "/produtos/camiseta-snake-offwhite/"
+      "link": "/produtos/camiseta-snake-offwhite/",
+      "h": "camiseta-snake-offwhite"
     },
     {
       "id": "passe-por-isso-offwhite",
       "produto": "CAMISETA PASSE POR ISSO OFFWHITE",
-      "link": "/produtos/camiseta-passe-por-isso-offwhite/"
+      "link": "/produtos/camiseta-passe-por-isso-offwhite/",
+      "h": "camiseta-passe-por-isso-offwhite"
     },
     {
       "id": "studios-verde",
       "produto": "CAMISETA STUDIOS VERDE",
-      "link": "/produtos/camiseta-studios-verde/"
+      "link": "/produtos/camiseta-studios-verde/",
+      "h": "camiseta-studios-verde"
     },
     {
       "id": "beatris-baby-tee-refresh-preta",
       "produto": "BABY TEE REFRESH PRETA",
-      "link": "/produtos/baby-tee-refresh-preta/"
+      "link": "/produtos/baby-tee-refresh-preta/",
+      "h": "baby-tee-refresh-preta"
     },
     {
       "id": "gi-provador",
@@ -113,5 +119,57 @@
       "produto": "CAMISETA RESILIENCE CLUB PRETA",
       "link": "/produtos/camiseta-resilience-club-preta/"
     }
-  ]
+  ],
+  "ig": [
+    {
+      "foto": "fotos/ig/DfLGIXNmDF8.jpg",
+      "post": "https://www.instagram.com/p/DfLGIXNmDF8/",
+      "h": "jersey-crosswalk-x-pantera",
+      "produto": "JERSEY CROSSWALK X PANTERA OFFWHITE",
+      "link": "/produtos/jersey-crosswalk-x-pantera/"
+    },
+    {
+      "foto": "fotos/ig/DfQORhSjgUK.jpg",
+      "post": "https://www.instagram.com/p/DfQORhSjgUK/",
+      "h": "camiseta-crosswalk-x-pantera-ficamos-por-escolha-preta",
+      "produto": "CAMISETA CROSSWALK X PANTERA FICAMOS POR ESCOLHA PRETA",
+      "link": "/produtos/camiseta-crosswalk-x-pantera-ficamos-por-escolha-preta/"
+    },
+    {
+      "foto": "fotos/ig/Dfcj7GYmPxE.jpg",
+      "post": "https://www.instagram.com/p/Dfcj7GYmPxE/",
+      "h": "jersey-crosswalk-x-pantera",
+      "produto": "JERSEY CROSSWALK X PANTERA OFFWHITE",
+      "link": "/produtos/jersey-crosswalk-x-pantera/"
+    },
+    {
+      "foto": "fotos/ig/DfajMFhkQMd.jpg",
+      "post": "https://www.instagram.com/p/DfajMFhkQMd/",
+      "h": "camiseta-crosswalk-x-pantera-ficamos-por-escolha-preta",
+      "produto": "CAMISETA CROSSWALK X PANTERA FICAMOS POR ESCOLHA PRETA",
+      "link": "/produtos/camiseta-crosswalk-x-pantera-ficamos-por-escolha-preta/"
+    },
+    {
+      "foto": "fotos/ig/DfYRQtbkT9h.jpg",
+      "post": "https://www.instagram.com/p/DfYRQtbkT9h/",
+      "h": "jersey-crosswalk-x-pantera",
+      "produto": "JERSEY CROSSWALK X PANTERA OFFWHITE",
+      "link": "/produtos/jersey-crosswalk-x-pantera/"
+    },
+    {
+      "foto": "fotos/ig/Df8YpT3pXFm.jpg",
+      "post": "https://www.instagram.com/p/Df8YpT3pXFm/",
+      "h": "bone-6-panel-crosswalk-x-pantera-originais-de-ribeirao-preto-offwhite-vinho",
+      "produto": "BONÉ SIX-PANEL CROSSWALK X PANTERA OFFWHITE/VINHO",
+      "link": "/produtos/bone-6-panel-crosswalk-x-pantera-originais-de-ribeirao-preto-offwhite-vinho/"
+    },
+    {
+      "foto": "fotos/ig/Dffx95umM9T.jpg",
+      "post": "https://www.instagram.com/p/Dffx95umM9T/",
+      "h": "camiseta-crosswalk-x-pantera-ficamos-por-escolha-preta",
+      "produto": "CAMISETA CROSSWALK X PANTERA FICAMOS POR ESCOLHA PRETA",
+      "link": "/produtos/camiseta-crosswalk-x-pantera-ficamos-por-escolha-preta/"
+    }
+  ],
+  "_leia": "produtos: videos por produto (arroba = @ de quem aparece, sem o @; vazio = sem nome). home: videos da home. ig: fotos do Instagram (atualizadas pela tarefa agendada). lookbook: fotos YAUL (reserva, usadas se ig estiver vazio)."
 }
