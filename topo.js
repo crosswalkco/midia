@@ -26,7 +26,7 @@
 '@media (max-width:600px){.cwtp{font-size:11.5px}.cwtp-it{padding:11px 16px;gap:16px}}',
 /* progresso do brinde no topo */
 '.cwtg{background:#1A1A1A;color:#F4EEDF;font-size:12px;letter-spacing:.05em;text-align:center;padding:8px 16px 0;font-weight:600}',
-'.cwtg[hidden]{display:none}',
+'.cwtg[hidden]{display:none}','.cwtg-sm{display:none}@media (max-width:600px){.cwtg-lg{display:none}.cwtg-sm{display:inline}}',
 '.cwtg b{color:#fff}.cwtg-bar{height:4px;background:#3a3a3a;margin:8px -16px 0}.cwtg-bar i{display:block;height:100%;background:#E0473C;transition:width .5s}',
 /* bloco de brinde (carrinho e produto) */
 '.cwgb{border:1px solid #1A1A1A;padding:12px 14px;margin:8px 0;background:#F4F1EA;color:#1A1A1A;font-size:13px;line-height:1.35}',
@@ -84,7 +84,7 @@
     function atualiza(){
       var sub=subtotal();
       /* topo */
-      var g=document.querySelector('.cwtg');if(g){if(sub>0){g.hidden=false;var falta=BRINDE_MIN-sub;g.querySelector('.cwtg-t').innerHTML=falta>0?'Faltam <b>'+brl(falta)+'</b> para ganhar '+nome:'🎉 Você ganhou '+nome+'!';g.querySelector('.cwtg-bar i').style.width=Math.min(100,sub/BRINDE_MIN*100)+'%'}else g.hidden=true}
+      var g=document.querySelector('.cwtg');if(g){if(sub>0){g.hidden=false;var falta=BRINDE_MIN-sub;g.querySelector('.cwtg-t').innerHTML=falta>0?'Faltam <b>'+brl(falta)+'</b><span class="cwtg-lg"> para ganhar '+nome+'</span><span class="cwtg-sm"> para a camiseta grátis</span>':'🎉 Você ganhou '+nome+'!';g.querySelector('.cwtg-bar i').style.width=Math.min(100,sub/BRINDE_MIN*100)+'%'}else g.hidden=true}
       /* carrinho (gaveta e página) */
       [].forEach.call(document.querySelectorAll('.cart-row'),function(row){var el=row.querySelector('.cwgb');if(!el){el=document.createElement('div');row.insertBefore(el,row.firstChild)}
         if(sub>0){el.style.display='';pinta(el,bloco(sub))}else el.style.display='none'});
