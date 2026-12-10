@@ -115,7 +115,7 @@
       fetch('/',{method:'POST',body:fd,headers:{'Content-Type':'application/x-www-form-urlencoded'},credentials:'same-origin'}).catch(function(){}).then(function(){try{localStorage.setItem('cwq_lead',Date.now())}catch(e){}
         bx.innerHTML='<h4>PRONTO! ✓</h4><p>Sua seleção está salva. A gente te avisa quando chegar peça nova no seu estilo.</p>'})});
     body.appendChild(bx)}
-  function open(){ov.hidden=false;document.documentElement.style.overflow='hidden';ans={};hist=[];if(cat)step(0);else{body.innerHTML='';body.appendChild(el('p','cwq-step','CARREGANDO...'));load().then(function(){step(0)})}}
+  function open(){var db=document.getElementById('draft-bar');ov.style.top=db?db.offsetHeight+'px':'';/* faixa "Rascunho" só no preview */ov.hidden=false;document.documentElement.style.overflow='hidden';ans={};hist=[];if(cat)step(0);else{body.innerHTML='';body.appendChild(el('p','cwq-step','CARREGANDO...'));load().then(function(){step(0)})}}
   function close(){ov.hidden=true;document.documentElement.style.overflow=''}
   function load(){return fetch(B+'catalogo.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){cat=d.produtos||[]}).catch(function(){cat=[]})}
   root.querySelector('.cwq-go').addEventListener('click',open);
