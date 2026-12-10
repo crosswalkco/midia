@@ -7,6 +7,7 @@
   var h=decodeURIComponent(m[1]),KV='cw_vistos',vistos={};try{vistos=JSON.parse(localStorage.getItem(KV)||'{}')}catch(e){}
   var css=document.createElement('style');css.textContent=[
 '.cws-st{margin:4px 0 0}.cws-st[hidden]{display:none}',
+'.cws-topo{width:100%;padding:0 15px 10px;box-sizing:border-box}',
 '.cws-st-row{display:flex;gap:14px;overflow-x:auto;padding:3px 3px 4px;scrollbar-width:none}.cws-st-row::-webkit-scrollbar{display:none}',
 '.cws-c{flex:none;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;font-size:11px;color:inherit;letter-spacing:.02em}',
 '.cws-c img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 0 0 2px #B51F1F;transition:box-shadow .3s}',
@@ -40,6 +41,12 @@
       var x=document.createElement('i');x.appendChild(document.createElement('b'));bars.appendChild(x);
     });
     st.hidden=false;
+    /* No celular as fotos ficam empilhadas acima das informações: leva as bolinhas para cima da foto, como no PC. */
+    (function(){var bl=st.closest('.code-block')||st,orig=bl.parentNode,prox=bl.nextSibling,mq=window.matchMedia('(max-width:767px)');
+      function poe(){var g=document.querySelector('.js-product-images');if(!g||!g.parentNode)return;
+        if(mq.matches){if(bl.nextSibling!==g){g.parentNode.insertBefore(bl,g);bl.classList.add('cws-topo')}}
+        else if(bl.classList.contains('cws-topo')){orig.insertBefore(bl,prox&&prox.parentNode===orig?prox:null);bl.classList.remove('cws-topo')}}
+      poe();if(mq.addEventListener)mq.addEventListener('change',poe);else if(mq.addListener)mq.addListener(poe)})();
     function marca(i){var s=L[i];vistos[s.id]=1;bts[i].classList.add('visto');try{localStorage.setItem(KV,JSON.stringify(vistos))}catch(e){}}
     function show(i){if(i<0)i=0;if(i>=L.length){close();return}cur=i;var s=L[i];v.poster=B+'stories/'+s.id+'.jpg';v.src=B+'stories/'+s.id+'.mp4';
       var n=nomeDe(s);nm.textContent=n;if(n){nm.href='https://instagram.com/'+n.slice(1)}else nm.removeAttribute('href');marca(i);
