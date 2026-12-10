@@ -54,16 +54,16 @@
   function precoProduto(){var e=document.querySelector('[data-store^="product-price"] .js-price-display, .js-price-display');if(!e)return 0;var raw=e.getAttribute('data-product-price');if(raw)return +raw/100;var m=(e.textContent||'').replace(/\./g,'').match(/(\d+),(\d{2})/);return m?+(m[1]+'.'+m[2]):0}
   ready(function(){
     /* 1) barra de avisos */
-    var wrap=document.querySelector('.sticky-header-wrapper')||document.querySelector('header');
-    if(wrap&&!document.querySelector('.cwtp')){
+    var hd=document.querySelector('header.js-header')||document.querySelector('header');
+    if(hd&&hd.parentNode&&!document.querySelector('.cwtp')){
       var bar=document.createElement('div');bar.className='cwtp';bar.setAttribute('role','region');bar.setAttribute('aria-label','Avisos');
       var tr=document.createElement('div');tr.className='cwtp-tr';
       for(var r=0;r<2;r++){var it=document.createElement('div');it.className='cwtp-it';if(r)it.setAttribute('aria-hidden','true');
-        for(var k=0;k<3;k++)AVISOS.forEach(function(a){var x=a[1]?document.createElement('a'):document.createElement('span');x.textContent=a[0];if(a[1]){x.href=a[1];if(r)x.tabIndex=-1}it.appendChild(x);var d=document.createElement('i');d.className='cwtp-dot';it.appendChild(d)});
+        for(var k=0;k<3;k++)AVISOS.forEach(function(a){var x=a[1]?document.createElement('a'):document.createElement('span');x.textContent=a[0];if(a[1]){x.href=a[1];if(r||k)x.tabIndex=-1}it.appendChild(x);var d=document.createElement('i');d.className='cwtp-dot';it.appendChild(d)});
         tr.appendChild(it)}
       bar.appendChild(tr);
       var g=document.createElement('div');g.className='cwtg';g.hidden=true;g.setAttribute('aria-live','polite');g.innerHTML='<span class="cwtg-t"></span><div class="cwtg-bar"><i></i></div>';
-      wrap.insertBefore(g,wrap.firstChild);wrap.insertBefore(bar,wrap.firstChild);
+      hd.parentNode.insertBefore(bar,hd);hd.parentNode.insertBefore(g,hd);
     }
     /* 3) logo 3D */
     [].forEach.call(document.querySelectorAll('header .logo-img'),function(img){
@@ -76,28 +76,26 @@
       w.addEventListener('pointerleave',function(){inr.style.transform=''});
     });
     /* 2) brinde */
-    function bloco(sub,extra){var falta=Math.max(0,BRINDE_MIN-sub),pct=Math.min(100,sub/BRINDE_MIN*100),ok=falta<=0;
-      var t=ok?'<strong>Você ganhou '+BRINDE_NOME.toLowerCase()+'!</strong> Ela vai junto no seu pedido.'
-        :(extra?extra:'')+'Faltam <strong>'+brl(falta)+'</strong> para você ganhar <strong>'+BRINDE_NOME.toLowerCase()+'</strong>.';
-      return {ok:ok,pct:pct,html:'<div class="cwgb-t">'+GIFT+'<div>'+t+'</div></div><div class="cwgb-bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+BRINDE_MIN+'" aria-valuenow="'+Math.round(Math.min(sub,BRINDE_MIN))+'"><i style="width:'+pct+'%"></i></div><div class="cwgb-l"><span>'+brl(Math.min(sub,BRINDE_MIN))+'</span><span>'+brl(BRINDE_MIN)+' = brinde</span></div>'}}
-    function pinta(el,b){el.className='cwgb'+(b.ok?' ok':'');if(el.__h!==b.html){el.innerHTML=b.html;el.__h=b.html}}
-    var ultimo=-1;
+    function bloco(sub,msg){var pct=Math.min(100,sub/BRINDE_MIN*100),ok=sub>=BRINDE_MIN;
+      var t=ok?'<strong>Você ganhou '+BRINDE_NOME.toLowerCase()+'!</strong> Ela vai junto no seu pedido.':(msg||'Faltam <strong>'+brl(BRINDE_MIN-sub)+'</strong> para você ganhar <strong>'+BRINDE_NOME.toLowerCase()+'</strong>.');
+      return {ok:ok,html:'<div class="cwgb-t">'+GIFT+'<div>'+t+'</div></div><div class="cwgb-bar" role="progressbar" aria-label="Progresso até o brinde" aria-valuemin="0" aria-valuemax="'+BRINDE_MIN+'" aria-valuenow="'+Math.round(Math.min(sub,BRINDE_MIN))+'"><i style="width:'+pct+'%"></i></div><div class="cwgb-l"><span>'+(sub>0?'No carrinho: '+brl(sub):'Carrinho vazio')+'</span><span>'+brl(BRINDE_MIN)+' = brinde</span></div>'}}
+    function pinta(el,b,extra){el.className='cwgb'+(extra?' '+extra:'')+(b.ok?' ok':'');if(el.__h!==b.html){el.innerHTML=b.html;el.__h=b.html}}
+    var ultimo=-1,nome=BRINDE_NOME.toLowerCase();
     function atualiza(){
       var sub=subtotal();
       /* topo */
-      var g=document.querySelector('.cwtg');if(g){if(sub>0){g.hidden=false;var falta=BRINDE_MIN-sub;g.querySelector('.cwtg-t').innerHTML=falta>0?'Faltam <b>'+brl(falta)+'</b> para ganhar '+BRINDE_NOME.toLowerCase():'🎉 Você ganhou '+BRINDE_NOME.toLowerCase()+'!';g.querySelector('.cwtg-bar i').style.width=Math.min(100,sub/BRINDE_MIN*100)+'%'}else g.hidden=true}
+      var g=document.querySelector('.cwtg');if(g){if(sub>0){g.hidden=false;var falta=BRINDE_MIN-sub;g.querySelector('.cwtg-t').innerHTML=falta>0?'Faltam <b>'+brl(falta)+'</b> para ganhar '+nome:'🎉 Você ganhou '+nome+'!';g.querySelector('.cwtg-bar i').style.width=Math.min(100,sub/BRINDE_MIN*100)+'%'}else g.hidden=true}
       /* carrinho (gaveta e página) */
       [].forEach.call(document.querySelectorAll('.cart-row'),function(row){var el=row.querySelector('.cwgb');if(!el){el=document.createElement('div');row.insertBefore(el,row.firstChild)}
         if(sub>0){el.style.display='';pinta(el,bloco(sub))}else el.style.display='none'});
       /* produto */
-      var form=document.querySelector('[data-store^="product-form"]')||document.querySelector('.js-product-form');
-      if(form&&window.LS&&LS.template==='product'){var pe=document.querySelector('.cwgb-prod');
-        if(!pe){pe=document.createElement('div');pe.className='cwgb cwgb-prod';var alvo=document.querySelector('[data-store="product-gift-promotion"]');(alvo&&alvo.parentNode?alvo.parentNode:form.parentNode).insertBefore(pe,alvo||form)}
-        var pp=precoProduto(),comEsta=sub+pp;
-        var b=sub>=BRINDE_MIN?bloco(sub):bloco(sub,'Compras acima de <strong>'+brl(BRINDE_MIN)+'</strong> ganham '+BRINDE_NOME.toLowerCase()+'. '+(sub>0?'':''));
-        if(sub<BRINDE_MIN&&pp>0){b=bloco(sub,'Compras acima de <strong>'+brl(BRINDE_MIN)+'</strong> ganham '+BRINDE_NOME.toLowerCase()+'. ');
-          b.html=b.html.replace(/Faltam <strong>[^<]+<\/strong>[^.]*\./,comEsta>=BRINDE_MIN?'Com esta peça no carrinho, <strong>você já ganha o brinde</strong>.':(sub>0?'Faltam <strong>'+brl(BRINDE_MIN-sub)+'</strong>; com esta peça, faltariam '+brl(BRINDE_MIN-comEsta)+'.':'Com esta peça, faltariam <strong>'+brl(BRINDE_MIN-comEsta)+'</strong>.'))}
-        pinta(pe,b)}
+      if(window.LS&&LS.template==='product'){var form=document.querySelector('[data-store^="product-form"]')||document.querySelector('.js-product-form'),pe=document.querySelector('.cwgb-prod');
+        if(!pe&&form){pe=document.createElement('div');var alvo=document.querySelector('[data-store="product-gift-promotion"]');if(alvo&&alvo.parentNode)alvo.parentNode.insertBefore(pe,alvo);else form.parentNode.insertBefore(pe,form)}
+        if(pe){var pp=precoProduto(),msg;
+          if(sub+pp>=BRINDE_MIN&&sub<BRINDE_MIN)msg='Com esta peça no carrinho, <strong>você ganha '+nome+'</strong>.';
+          else if(sub>0)msg='Faltam <strong>'+brl(BRINDE_MIN-sub)+'</strong> para você ganhar <strong>'+nome+'</strong>.';
+          else msg='Acima de <strong>'+brl(BRINDE_MIN)+'</strong>, você ganha <strong>'+nome+'</strong>.'+(pp?' Com esta peça, faltariam '+brl(BRINDE_MIN-pp)+'.':'');
+          pinta(pe,bloco(sub,msg),'cwgb-prod')}}
     }
     atualiza();setInterval(function(){var s=subtotal();if(s!==ultimo){ultimo=s;atualiza()}},700);
     document.addEventListener('click',function(){setTimeout(atualiza,1200)},true);
