@@ -4,7 +4,7 @@
 (function(){
   var B='https://crosswalkco.github.io/midia/',root=document.getElementById('cwso');if(!root||root.dataset.ok)return;root.dataset.ok=1;
   var css=document.createElement('style');css.textContent=[
-'.cwso{padding:48px 0 24px}.cwso[hidden]{display:none}',
+'.cwso{padding:48px 0 24px;max-width:100%;overflow:hidden}.cwso-h>*{min-width:0}@media (max-width:520px){.cwso-h h2{font-size:22px}.cwso-h a{font-size:11px}}.cwso[hidden]{display:none}',
 '.cwso-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:0 16px 18px}',
 '.cwso-h h2{margin:0;letter-spacing:.02em}.cwso-h a{font-size:12px;letter-spacing:.08em;font-weight:700;color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;white-space:nowrap}',
 '.cwso-nav{display:flex;gap:6px}.cwso-b{width:38px;height:38px;border:1px solid #1A1A1A;background:#fff;color:#1A1A1A;font-size:22px;line-height:1;cursor:pointer}',
