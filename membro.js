@@ -8,7 +8,7 @@
   var B='https://crosswalkco.github.io/midia/';
   var GRUPO='https://chat.whatsapp.com/BMZgE0JbO2F7TgbvWREKIf';
   var ZAP='https://wa.me/5516992422331?text='+encodeURIComponent('Oi! Vim pela página Seja um membro e tenho uma dúvida:');
-  var FOTOS=['fotos/real-membro-1.jpg','fotos/real-membro-2.jpg','fotos/real-membro-3.jpg','fotos/real-quiz-trator.jpg']; /* fotos reais de ensaio (Drive) */
+  var FOTOS=['fotos/real-membro-1.jpg','fotos/real-membro-2.jpg','fotos/real-membro-3.jpg','fotos/real-membro-4.jpg']; /* fotos reais de ensaio (Drive) */
   var css=document.createElement('style');css.textContent=[
 '.cwm-hide{display:none!important}',
 '.cwm{--ink:#1A1A1A;--cream:#E9E4D4;--paper:#F6F3EA;--red:#B51F1F;color:var(--ink);font-family:inherit;-webkit-font-smoothing:antialiased}',
