@@ -76,8 +76,8 @@
     r.innerHTML=
     '<section class="cwm-hero"><div class="cwm-hero-in"><p class="cwm-k">GRUPO DE MEMBROS CROSSWALK · GRÁTIS</p><h1>Chegue antes de todo mundo.</h1><p class="cwm-sub">Membros ficam sabendo dos drops primeiro, recebem brindes e promoções que não aparecem no site e participam dos eventos e bastidores da marca.</p><div class="cwm-slot">'+form+'</div><ul class="cwm-proof"><li>Acesso antecipado</li><li>Promoções só para membros</li><li>Eventos e bastidores</li></ul></div><div class="cwm-img" style="background-image:url('+B+FOTOS[0]+')" role="img" aria-label="Ensaio Crosswalk"></div></section>'+
     '<section class="cwm-sec"><h2 class="cwm-h2">O que você ganha sendo membro</h2><div class="cwm-ben">'+
-      '<div><i>⚡</i><b>Acesso antecipado</b><p>Os lançamentos chegam primeiro para os membros, antes de abrir para todo mundo. Você escolhe com a grade completa.</p></div>'+
-      '<div><i>🎁</i><b>Brindes e promoções</b><p>Cupons, brindes e condições que são só do grupo e não aparecem no site nem no Instagram.</p></div>'+
+      '<div><i>⚡</i><b>Acesso antecipado</b><p>Os lançamentos chegam primeiro para os membros, antes de abrir para todo mundo. Você escolhe antes de todo mundo.</p></div>'+
+      '<div><i>🎁</i><b>Brindes e promoções</b><p>Cupons, brindes e condições que são só do grupo.</p></div>'+
       '<div><i>📸</i><b>Eventos e bastidores</b><p>Convites para eventos, prévias das próximas peças e os bastidores das coleções.</p></div>'+
     '</div><div class="cwm-cta-row"><a href="#cwm-top" class="cwm-btn cwm-go">QUERO SER MEMBRO</a><a href="'+ZAP+'" target="_blank" rel="noopener" class="cwm-btn alt cwm-duv">TIRAR DÚVIDAS NO WHATSAPP</a></div></section>'+
     '<section class="cwm-steps"><div class="cwm-sec"><h2 class="cwm-h2">Como funciona</h2><ol><li><b>Deixe seu e-mail</b>Leva 10 segundos, aqui em cima.</li><li><b>Entre no grupo</b>Logo depois aparece o botão do grupo de membros no WhatsApp.</li><li><b>Receba primeiro</b>Drops, promoções e convites chegam antes para você.</li></ol><div class="cwm-cta-row"><a href="#cwm-top" class="cwm-btn cwm-go">COMEÇAR AGORA</a></div></div></section>'+

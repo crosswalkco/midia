@@ -1,5 +1,5 @@
 /* Raspadinha de cupom da Crosswalk (rodada 2).
-   - Aparece 2 s depois de entrar, em toda visita nova. Se a pessoa fechar, só volta na próxima visita. ?raspadinha=1 na URL força aparecer.
+   - Aparece em toda visita nova (home 2 s, categoria 6 s, produto 15 s). Se a pessoa fechar, só volta na próxima visita. ?raspadinha=1 na URL força aparecer.
    - Pede só o e-mail (vai para a newsletter da Nuvemshop).
    - Prêmio aleatório de 5% a 15% (tabela PESOS). Cada valor tem um cupom próprio, difícil de adivinhar (CODS; vale para todos, inclusive quem já comprou).
    - O cupom é aplicado sozinho pelo link nativo da Nuvemshop /discount/CODIGO (vale quando a pessoa põe algo no carrinho).
@@ -8,7 +8,8 @@
    Para desligar no site, remova as seções 'Raspadinha' do tema. */
 (function(){
   if(window.__cwr3)return;window.__cwr3=1;
-  var ESPERA_MS=2000; /* aparece em toda visita nova (sessão do navegador); fechou, só volta na próxima visita */
+  /* home: 2 s; categoria: 6 s; produto: 15 s, para não cobrir a peça logo de cara */
+  var ESPERA_MS=/^\/produtos\/[^\/]+/.test(location.pathname)?15000:(location.pathname==='/'?2000:6000);
   var PESOS={5:18,6:14,7:12,8:12,9:10,10:10,11:7,12:6,13:5,14:3,15:3};
   var FOTO='https://crosswalkco.github.io/midia/fotos/ig/DfajMFhkQMd.jpg';
   var K='cw_rasp3',st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
@@ -16,7 +17,7 @@
   if(/\/(checkout|carrinho|cart|account|conta)/.test(location.pathname))return;
   if(/[?&]raspadinha\b/.test(location.search)){st={};save();try{localStorage.removeItem('cw_rasp');sessionStorage.removeItem('cw_rasp3_s')}catch(e){}} /* ?raspadinha=1 mostra de novo (para conferir) */
   function sorteia(){var t=0,k,r;for(k in PESOS)t+=PESOS[k];r=Math.random()*t;for(k in PESOS){r-=PESOS[k];if(r<0)return +k}return 5}
-  /* códigos difíceis de adivinhar (só 1ª compra), um por faixa; guardados embaralhados */
+  /* códigos difíceis de adivinhar, um por faixa; guardados embaralhados */
   var CODS={"5":"NS1QU1A5Vi1XQw==","6":"Ni05VEhXVC1XQw==","7":"Ny1NNVdCWi1XQw==","8":"OC1EVFdFSC1XQw==","9":"OS02RVdNRi1XQw==","10":"MDEtSEZLTkQtV0M=","11":"MTEtMjI5UVgtV0M=","12":"MjEtWUpVREotV0M=","13":"MzEtRlQ2UVItV0M=","14":"NDEtQ1czQjUtV0M=","15":"NTEtQkVQQTUtV0M="};
   function codigo(p){try{return atob(CODS[p]).split('').reverse().join('')}catch(e){return ''}}
   function aplica(p){try{fetch('/discount/'+codigo(p),{credentials:'include',redirect:'follow'}).catch(function(){})}catch(e){}}
@@ -78,7 +79,11 @@
   pill.addEventListener('click',abre);window.cwRaspadinha=abre;
   /* o aviso "RASPE E GANHE" do topo também abre a raspadinha */
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.cwtp *, [class*=announcement] *');if(a&&/RASPE/i.test(a.textContent||'')&&a.textContent.length<80){e.preventDefault();abre()}},true);
-  var shown=false;function show(){if(shown)return;shown=true;ov.hidden=false;var i=ov.querySelector('input[name=email]');setTimeout(function(){i&&i.focus()},50)}
+  /* não abre por cima do carrinho, do "adicionado ao carrinho" ou de um vídeo aberto */
+  function ocupado(){return [].some.call(document.querySelectorAll('.js-modal.modal-show,.js-alert-added-to-cart,.notification-add-to-cart,#modal-cart,.cws-ov'),function(e){var r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.width>0&&r.height>0&&c.visibility!=='hidden'&&+c.opacity>0&&r.top<innerHeight&&r.bottom>0&&r.left<innerWidth&&r.right>0})}
+  /* o botão flutuante some enquanto o aviso de cookies está na tela, para não cobrir o "Entendi" */
+  setInterval(function(){var c=document.querySelector('.js-notification-cookie-private');pill.style.visibility=c&&c.getBoundingClientRect().height>0&&getComputedStyle(c).display!=='none'?'hidden':''},600);
+  var shown=false;function show(){if(shown)return;if(ocupado()){setTimeout(show,4000);return}shown=true;ov.hidden=false;var i=ov.querySelector('input[name=email]');setTimeout(function(){i&&i.focus()},50)}
   function close(){ov.hidden=true;if(!st.p){try{sessionStorage.setItem('cw_rasp3_s','1')}catch(e){}}mostraPill()}
   ov.querySelector('.cwr3-x').addEventListener('click',close);
   ov.addEventListener('click',function(e){if(e.target===ov)close()});

@@ -1,5 +1,5 @@
 /* Crosswalk: ajustes de conversão na página de produto.
-   1) Faixa de confiança logo abaixo do "Adicionar ao carrinho" (frete fixo, brinde, compra segura).
+   1) Faixa de confiança logo abaixo do "Adicionar ao carrinho" (frete fixo, brinde, troca de tamanho).
    2) No celular, barra fixa embaixo com preço e "ESCOLHER TAMANHO" quando o botão de compra sai da tela.
       Ela leva até o seletor de tamanho (não adiciona sozinha, para ninguém comprar o tamanho errado).
    Para desfazer: tirar a linha do conversao.js de templates/pages/product.json. */
@@ -29,7 +29,7 @@
     var add=botao();if(!add)return false;if(document.querySelector('.cwcv-tr'))return true;
     var form=add.closest('form')||add.parentNode;
     var tr=document.createElement('ul');tr.className='cwcv-tr';
-    tr.innerHTML='<li><i>🚚</i><b>Frete R$9,90</b>para todo o Brasil</li><li><i>🎁</i><b>Camiseta grátis</b>acima de R$599</li><li><i>🔒</i><b>Compra segura</b>site protegido</li>';
+    tr.innerHTML='<li><i>🚚</i><b>Frete R$9,90</b>para todo o Brasil</li><li><i>🎁</i><b>Camiseta grátis</b>acima de R$599</li><li><i>🔁</i><b>Troca fácil</b><a href="/trocas-e-devolucoes/" style="color:inherit;text-decoration:underline">até 7 dias</a></li>';
     var alvo=add;while(alvo.parentNode&&alvo.parentNode!==form&&alvo.parentNode!==document.body)alvo=alvo.parentNode;/* bloco do botão inteiro, direto dentro do formulário */alvo.parentNode.insertBefore(tr,alvo.nextSibling);
     var nome=(document.querySelector('h1')||{}).textContent||'';
     var precoEl=document.querySelector('.js-price-display');
