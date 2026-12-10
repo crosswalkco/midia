@@ -52,7 +52,7 @@
     function thumb(s){var p=cat[hOf(s)];return p?p.img:''}
     var V=ordem(d.home||[]),F=(d.ig&&d.ig.length?d.ig:d.lookbook)||[];if(!V.length&&!F.length)return;
     root.className='cwso';
-    var h=el('div','cwso-h');h.appendChild(el('h2','','@CROSSWALK_CO'));var fl=el('a','','SEGUIR NO INSTAGRAM ↗');fl.href='https://instagram.com/crosswalk_co';fl.target='_blank';fl.rel='noopener';h.appendChild(fl);root.appendChild(h);
+    /* sem título em cima (pedido do Nathan) */
     if(V.length){
       var row=el('div','cwso-row');row.setAttribute('role','list');
       /* lista infinita: 3 cópias da lista; ao chegar perto do fim/início, pula uma cópia sem o cliente perceber */

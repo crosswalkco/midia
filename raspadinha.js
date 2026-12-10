@@ -59,21 +59,21 @@
   var ov=document.createElement('div');ov.className='cwr3';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','cwr3-t');
   ov.innerHTML='<div class="cwr3-box"><div class="cwr3-img" style="background-image:url('+FOTO+')" aria-hidden="true"></div><div class="cwr3-in">'+
     '<button type="button" class="cwr3-x" aria-label="Fechar">&#10005;</button>'+
-    '<div class="cwr3-s1"><p class="cwr3-k">PRIMEIRA COMPRA</p><h2 id="cwr3-t">RASPE E GANHE ATÉ 15% OFF</h2><p class="cwr3-d">Deixe seu e-mail para liberar a raspadinha. O desconto já entra no seu carrinho.</p>'+
+    '<div class="cwr3-s1"><p class="cwr3-k">SÓ PRA VOCÊ</p><h2 id="cwr3-t">RASPE E GANHE UM DESCONTO SURPRESA</h2><p class="cwr3-d">Deixe seu e-mail para liberar a raspadinha. O desconto já entra no seu carrinho.</p>'+
       '<form class="cwr3-f" novalidate><input type="email" name="email" required autocomplete="email" placeholder="seuemail@exemplo.com" aria-label="Seu e-mail">'+
       '<div class="cwr3-hp" aria-hidden="true"><input type="text" name="winnie-pooh" tabindex="-1" autocomplete="off"></div><p class="cwr3-err" aria-live="polite"></p>'+
       '<button type="submit" class="cwr3-b">LIBERAR RASPADINHA</button><p class="cwr3-lg">Ao enviar, você aceita receber novidades da Crosswalk por e-mail. Dá para sair quando quiser.</p></form></div>'+
     '<div class="cwr3-s2" hidden><p class="cwr3-k">AGORA É COM VOCÊ</p><h2>RASPE AQUI</h2>'+
-      '<div class="cwr3-card"><div class="cwr3-prize"><b class="cwr3-pv"></b><span>NA SUA PRIMEIRA COMPRA</span></div><canvas class="cwr3-cv" aria-label="Área para raspar"></canvas></div>'+
+      '<div class="cwr3-card"><div class="cwr3-prize"><b class="cwr3-pv"></b><span>DE DESCONTO NO SEU PEDIDO</span></div><canvas class="cwr3-cv" aria-label="Área para raspar"></canvas></div>'+
       '<div class="cwr3-done" hidden><div class="cwr3-cod"><span>Cupom <strong class="cwr3-cc"></strong></span><button type="button" class="cwr3-copy">copiar</button></div>'+
-      '<p class="cwr3-ok">✓ Já aplicamos no seu carrinho. É só escolher as peças.</p>'+
+      '<p class="cwr3-ok">✓ Já aplicamos no seu carrinho. É só escolher as peças.</p><p class="cwr3-lg">Cupom de uso único, válido para quem ainda não comprou no site.</p>'+
       '<div class="cwr3-mb"><p class="cwr3-k">GRUPO DE MEMBROS · GRÁTIS</p><ul><li>Acesso antecipado aos lançamentos</li><li>Brindes e promoções só para membros</li><li>Eventos exclusivos e bastidores</li></ul>'+
       '<a class="cwr3-b cwr3-wa" target="_blank" rel="noopener" href="'+waHref+'">'+WA+'QUERO SER MEMBRO</a></div></div>'+
       '<button type="button" class="cwr3-skip">Revelar sem raspar</button></div>'+
     '</div></div>';
   document.body.appendChild(ov);
   var pill=document.createElement('button');pill.type='button';pill.className='cwr3-pill';pill.hidden=true;document.body.appendChild(pill);
-  function mostraPill(){if(st.p){pill.innerHTML='SEU CUPOM: <b>'+st.p+'% OFF</b>'}else{pill.innerHTML='RASPE E GANHE <b>ATÉ 15% OFF</b>'}pill.hidden=false}
+  function mostraPill(){if(st.p){pill.innerHTML='SEU CUPOM: <b>'+st.p+'% OFF</b>'}else{pill.innerHTML='RASPE E <b>GANHE UM DESCONTO</b>'}pill.hidden=false}
   function abre(){pill.hidden=true;ov.hidden=false;if(st.p)etapa2(false)}
   pill.addEventListener('click',abre);window.cwRaspadinha=abre;
   /* o aviso "RASPE E GANHE" do topo também abre a raspadinha */

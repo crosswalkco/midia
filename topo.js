@@ -10,8 +10,8 @@
   var AVISOS=[
     ['🎁 '+BRINDE_NOME+' NAS COMPRAS ACIMA DE R$599',''],
     ['FRETE FIXO R$9,90 PARA TODO O BRASIL',''],
-    ['PRIMEIRA COMPRA? RASPE E GANHE ATÉ 15% OFF',''],
-    ['SEJA MEMBRO: ACESSO ANTECIPADO AOS DROPS ↗','/seja-um-membro/']
+    ['RASPE E GANHE UM DESCONTO SURPRESA',''],
+    ['SEJA MEMBRO: ACESSO ANTECIPADO AOS DROPS','/seja-um-membro/']
   ];
   function brl(v){return 'R$'+v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
   var css=document.createElement('style');css.textContent=[
@@ -109,4 +109,11 @@
     atualiza();setInterval(function(){var s=subtotal();if(s!==ultimo){ultimo=s;atualiza()}},700);
     document.addEventListener('click',function(){setTimeout(atualiza,1200)},true);
   });
+  /* Rodapé: logo das faixinhas (o mesmo selo do site atual), centralizado acima da linha de pagamentos/copyright */
+  (function(){var SELO='https://crosswalkco.github.io/midia/fotos/selo-rodape.png';
+    function poe(){if(document.querySelector('.cw-selo'))return true;var f=document.querySelector('footer');if(!f)return false;
+      var d=document.createElement('div');d.className='cw-selo';d.style.cssText='text-align:center;padding:8px 0 24px';
+      var im=document.createElement('img');im.src=SELO;im.alt='Crosswalk';im.loading='lazy';im.style.cssText='width:140px;max-width:40vw;height:auto;display:inline-block';d.appendChild(im);
+      var leg=f.querySelector('[class*=legal]');if(leg&&leg.parentNode)leg.parentNode.insertBefore(d,leg);else f.appendChild(d);return true}
+    if(!poe()){document.addEventListener('DOMContentLoaded',poe);var n=0,iv=setInterval(function(){if(poe()||++n>40)clearInterval(iv)},250)}})();
 })();

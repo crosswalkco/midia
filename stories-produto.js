@@ -25,7 +25,7 @@
 '.cws-prev,.cws-next{position:absolute;top:64px;bottom:64px;width:40%;background:none;border:0;cursor:pointer;z-index:2}.cws-prev{left:0}.cws-next{right:0}'
 ].join('\n');document.head.appendChild(css);
   fetch(B+'stories.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){var L=(d.produtos||{})[h];if(L&&L.length)init(L)}).catch(function(){});
-  function nomeDe(s){return s.arroba?'@'+String(s.arroba).replace(/^@/,''):''}
+  function nomeDe(s){return ''} /* sem nome embaixo dos stories (pedido do Nathan) */
   function init(L){
     var row=document.createElement('div');row.className='cws-st-row';row.setAttribute('role','list');st.appendChild(row);
     var ov=document.createElement('div');ov.className='cws-ov';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Vídeos do produto');
