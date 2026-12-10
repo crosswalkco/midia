@@ -1,7 +1,7 @@
 /* Raspadinha de cupom da Crosswalk (rodada 2).
    - Aparece 2 s depois de entrar, em toda visita nova. Se a pessoa fechar, só volta na próxima visita. ?raspadinha=1 na URL força aparecer.
    - Pede só o e-mail (vai para a newsletter da Nuvemshop).
-   - Prêmio aleatório de 5% a 15% (tabela PESOS). Cada valor é um cupom RASPA5 ... RASPA15 (só primeira compra).
+   - Prêmio aleatório de 5% a 15% (tabela PESOS). Cada valor tem um cupom próprio, difícil de adivinhar (CODS; só primeira compra).
    - O cupom é aplicado sozinho pelo link nativo da Nuvemshop /discount/CODIGO (vale quando a pessoa põe algo no carrinho).
    - Depois de raspar: bloco do grupo de membros (benefícios + link do grupo no WhatsApp). Sem segundo cupom.
    - Fechou sem pegar o cupom: fica um botão "RASPE E GANHE" no canto para reabrir. O aviso do topo também abre.
@@ -16,7 +16,9 @@
   if(/\/(checkout|carrinho|cart|account|conta)/.test(location.pathname))return;
   if(/[?&]raspadinha\b/.test(location.search)){st={};save();try{localStorage.removeItem('cw_rasp');sessionStorage.removeItem('cw_rasp3_s')}catch(e){}} /* ?raspadinha=1 mostra de novo (para conferir) */
   function sorteia(){var t=0,k,r;for(k in PESOS)t+=PESOS[k];r=Math.random()*t;for(k in PESOS){r-=PESOS[k];if(r<0)return +k}return 5}
-  function codigo(p){return 'RASPA'+p}
+  /* códigos difíceis de adivinhar (só 1ª compra), um por faixa; guardados embaralhados */
+  var CODS={"5":"NS1QU1A5Vi1XQw==","6":"Ni05VEhXVC1XQw==","7":"Ny1NNVdCWi1XQw==","8":"OC1EVFdFSC1XQw==","9":"OS02RVdNRi1XQw==","10":"MDEtSEZLTkQtV0M=","11":"MTEtMjI5UVgtV0M=","12":"MjEtWUpVREotV0M=","13":"MzEtRlQ2UVItV0M=","14":"NDEtQ1czQjUtV0M=","15":"NTEtQkVQQTUtV0M="};
+  function codigo(p){try{return atob(CODS[p]).split('').reverse().join('')}catch(e){return ''}}
   function aplica(p){try{fetch('/discount/'+codigo(p),{credentials:'include',redirect:'follow'}).catch(function(){})}catch(e){}}
   var css=document.createElement('style');css.textContent=[
 '.cwr3{position:fixed;inset:0;z-index:99997;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px}',
@@ -91,7 +93,7 @@
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.textContent='Confira o seu e-mail.';return}
     err.textContent='';var b=f.querySelector('.cwr3-b');b.disabled=true;b.textContent='ENVIANDO...';
     var p=sorteia();
-    var fd=new URLSearchParams({email:em,'winnie-pooh':f['winnie-pooh'].value,name:'Raspadinha do site',message:'Raspadinha do site · prêmio '+p+'% ('+codigo(p)+') · página: '+location.pathname,type:'newsletter',contact:'Enviar'});
+    var fd=new URLSearchParams({email:em,'winnie-pooh':f['winnie-pooh'].value,name:'Raspadinha do site',message:'Raspadinha do site · prêmio '+p+'% · página: '+location.pathname,type:'newsletter',contact:'Enviar'});
     fetch('/',{method:'POST',body:fd,headers:{'Content-Type':'application/x-www-form-urlencoded'},credentials:'same-origin'}).catch(function(){}).then(function(){st={p:p,em:Date.now()};save();aplica(p);etapa2(false)});
   });
   var montado=false;
