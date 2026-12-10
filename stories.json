@@ -54,6 +54,10 @@
       {
         "id": "stay-away-preta",
         "arroba": ""
+      },
+      {
+        "id": "stay-away-preta-2",
+        "arroba": ""
       }
     ]
   },
@@ -99,6 +103,12 @@
       "produto": "CAMISETA STUDIOS VERDE",
       "link": "/produtos/camiseta-studios-verde/",
       "h": "camiseta-studios-verde"
+    },
+    {
+      "id": "stay-away-preta-2",
+      "produto": "CAMISETA STAY AWAY PRETA",
+      "link": "/produtos/camiseta-crosswalk-stay-away-preta/",
+      "h": "camiseta-crosswalk-stay-away-preta"
     },
     {
       "id": "beatris-baby-tee-refresh-preta",
