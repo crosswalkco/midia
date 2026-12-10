@@ -105,10 +105,10 @@
     var gr=c.createLinearGradient(0,0,r.width,r.height);gr.addColorStop(0,'#8a8a8a');gr.addColorStop(.5,'#d6d3cc');gr.addColorStop(1,'#7d7d7d');
     c.fillStyle=gr;c.fillRect(0,0,r.width,r.height);c.fillStyle='#111';c.font='700 14px sans-serif';c.textAlign='center';c.fillText('RASPE COM O DEDO OU O MOUSE',r.width/2,r.height/2+5);
     for(var i=0;i<160;i++){c.fillStyle='rgba(255,255,255,'+(Math.random()*.3)+')';c.fillRect(Math.random()*r.width,Math.random()*r.height,2,2)}
-    c.globalCompositeOperation='destination-out';var down=false,feito=false,n=0;
+    c.globalCompositeOperation='destination-out';c.fillStyle='#000';/* cor opaca: cada passada apaga 100% (antes herdava a cor quase transparente da textura) */var down=false,feito=false,n=0;
     function pt(e){var b=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return[t.clientX-b.left,t.clientY-b.top]}
     function risca(e){if(!down||feito)return;e.preventDefault();var p=pt(e);c.beginPath();c.arc(p[0],p[1],26,0,Math.PI*2);c.fill();if(++n%6===0)confere()}
-    function confere(){var d=c.getImageData(0,0,cv.width,cv.height).data,v=0,tot=0;for(var i=3;i<d.length;i+=64){tot++;if(d[i]===0)v++}if(v/tot>0.25)revela() /* com ~1/4 raspado já dá para ler o desconto: libera tudo */}
+    function confere(){var d=c.getImageData(0,0,cv.width,cv.height).data,v=0,tot=0;for(var i=3;i<d.length;i+=64){tot++;if(d[i]<128)v++}if(v/tot>0.25)revela() /* com ~1/4 raspado já dá para ler o desconto: libera tudo */}
     function revela(){if(feito)return;feito=true;cv.style.transition='opacity .4s';cv.style.opacity='0';setTimeout(function(){cv.remove()},450);fim()}
     cv.addEventListener('pointerdown',function(e){down=true;risca(e)});cv.addEventListener('pointermove',risca);window.addEventListener('pointerup',function(){if(down&&!feito)confere();down=false});
     cv.addEventListener('touchmove',function(e){risca(e)},{passive:false});
