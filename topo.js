@@ -41,7 +41,7 @@
 '.cwlg{display:inline-block;perspective:700px;line-height:0}',
 '.cwlg-in{position:relative;display:inline-block;transform-style:preserve-3d;animation:cwlg-turn 9s cubic-bezier(.65,0,.35,1) infinite;transition:transform .2s}',
 '.cwlg-in img{display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden}',
-'.cwlg-in .cwlg-l{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:brightness(0) saturate(100%) invert(16%) sepia(78%) saturate(4200%) hue-rotate(352deg) brightness(.8);opacity:.9;pointer-events:none}',
+'.cwlg-in .cwlg-l{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:brightness(.35) saturate(1.2);opacity:.95;pointer-events:none}',
 '.cwlg-in .cwlg-b{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:rotateY(180deg) translateZ(4px);pointer-events:none}',
 '.cwlg:hover .cwlg-in{animation-play-state:paused}',
 '@keyframes cwlg-turn{0%,62%{transform:rotateY(0) rotateX(0)}70%{transform:rotateY(-14deg) rotateX(6deg)}86%{transform:rotateY(180deg) rotateX(-4deg)}94%,100%{transform:rotateY(360deg) rotateX(0)}}',
@@ -69,7 +69,7 @@
     [].forEach.call(document.querySelectorAll('header .logo-img'),function(img){
       if(img.closest('.cwlg'))return;var w=document.createElement('span');w.className='cwlg';var inr=document.createElement('span');inr.className='cwlg-in';
       img.parentNode.insertBefore(w,img);w.appendChild(inr);inr.appendChild(img);img.loading='eager';
-      for(var i=1;i<=4;i++){var l=img.cloneNode();l.removeAttribute('srcset');l.src=img.currentSrc||img.src;l.className='cwlg-l';l.alt='';l.setAttribute('aria-hidden','true');l.style.transform='translateZ(-'+i+'px)';inr.insertBefore(l,img)}
+      for(var i=1;i<=6;i++){var l=img.cloneNode();l.removeAttribute('srcset');l.src=img.currentSrc||img.src;l.className='cwlg-l';l.alt='';l.setAttribute('aria-hidden','true');l.style.transform='translateZ(-'+(i*0.8)+'px)';inr.insertBefore(l,img)}
       var b=img.cloneNode();b.removeAttribute('srcset');b.src=img.currentSrc||img.src;b.className='cwlg-b';b.alt='';b.setAttribute('aria-hidden','true');inr.appendChild(b);
       img.style.transform='translateZ(1px)';
       w.addEventListener('pointermove',function(e){var r=w.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;inr.style.transform='rotateY('+(x*28)+'deg) rotateX('+(-y*22)+'deg)'});
