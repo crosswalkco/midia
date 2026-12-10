@@ -72,7 +72,7 @@
   document.body.appendChild(ov);
   var pill=document.createElement('button');pill.type='button';pill.className='cwr3-pill';pill.hidden=true;document.body.appendChild(pill);
   function mostraPill(){if(st.p){pill.innerHTML='SEU CUPOM: <b>'+st.p+'% OFF</b>'}else{pill.innerHTML='RASPE E GANHE <b>ATÉ 15% OFF</b>'}pill.hidden=false}
-  function abre(){pill.hidden=true;ov.hidden=false;if(st.p)etapa2(true)}
+  function abre(){pill.hidden=true;ov.hidden=false;if(st.p)etapa2(false)}
   pill.addEventListener('click',abre);window.cwRaspadinha=abre;
   /* o aviso "RASPE E GANHE" do topo também abre a raspadinha */
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.cwtp *, [class*=announcement] *');if(a&&/RASPE/i.test(a.textContent||'')&&a.textContent.length<80){e.preventDefault();abre()}},true);
