@@ -107,10 +107,10 @@
     for(var i=0;i<160;i++){c.fillStyle='rgba(255,255,255,'+(Math.random()*.3)+')';c.fillRect(Math.random()*r.width,Math.random()*r.height,2,2)}
     c.globalCompositeOperation='destination-out';var down=false,feito=false,n=0;
     function pt(e){var b=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return[t.clientX-b.left,t.clientY-b.top]}
-    function risca(e){if(!down||feito)return;e.preventDefault();var p=pt(e);c.beginPath();c.arc(p[0],p[1],22,0,Math.PI*2);c.fill();if(++n%12===0)confere()}
-    function confere(){var d=c.getImageData(0,0,cv.width,cv.height).data,v=0,tot=0;for(var i=3;i<d.length;i+=64){tot++;if(d[i]===0)v++}if(v/tot>0.5)revela()}
+    function risca(e){if(!down||feito)return;e.preventDefault();var p=pt(e);c.beginPath();c.arc(p[0],p[1],26,0,Math.PI*2);c.fill();if(++n%6===0)confere()}
+    function confere(){var d=c.getImageData(0,0,cv.width,cv.height).data,v=0,tot=0;for(var i=3;i<d.length;i+=64){tot++;if(d[i]===0)v++}if(v/tot>0.25)revela() /* com ~1/4 raspado já dá para ler o desconto: libera tudo */}
     function revela(){if(feito)return;feito=true;cv.style.transition='opacity .4s';cv.style.opacity='0';setTimeout(function(){cv.remove()},450);fim()}
-    cv.addEventListener('pointerdown',function(e){down=true;risca(e)});cv.addEventListener('pointermove',risca);window.addEventListener('pointerup',function(){down=false});
+    cv.addEventListener('pointerdown',function(e){down=true;risca(e)});cv.addEventListener('pointermove',risca);window.addEventListener('pointerup',function(){if(down&&!feito)confere();down=false});
     cv.addEventListener('touchmove',function(e){risca(e)},{passive:false});
     ov.querySelector('.cwr3-skip').addEventListener('click',revela);
   }

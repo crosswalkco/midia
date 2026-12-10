@@ -49,6 +49,12 @@
         "id": "fernanda-studios-preta",
         "arroba": ""
       }
+    ],
+    "camiseta-crosswalk-stay-away-preta": [
+      {
+        "id": "stay-away-preta",
+        "arroba": ""
+      }
     ]
   },
   "home": [
@@ -75,6 +81,12 @@
       "produto": "CAMISETA PASSE POR ISSO OFFWHITE",
       "link": "/produtos/camiseta-passe-por-isso-offwhite/",
       "h": "camiseta-passe-por-isso-offwhite"
+    },
+    {
+      "id": "stay-away-preta",
+      "produto": "CAMISETA STAY AWAY PRETA",
+      "link": "/produtos/camiseta-crosswalk-stay-away-preta/",
+      "h": "camiseta-crosswalk-stay-away-preta"
     },
     {
       "id": "fernanda-studios-preta",
