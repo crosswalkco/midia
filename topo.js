@@ -110,7 +110,7 @@
     document.addEventListener('click',function(){setTimeout(atualiza,1200)},true);
   });
   /* Rodapé: o cadastro guarda o WhatsApp só com dígitos (o link precisa assim); aqui trocamos o texto exibido */
-  (function(){function poe(){var l=document.querySelectorAll('footer a.contact-link[href*="wa.me"]');[].forEach.call(l,function(a){if(/^\+?\d{10,}$/.test(a.textContent.trim()))a.textContent='Chamar no WhatsApp'});return l.length>0}
+  (function(){function poe(){var l=document.querySelectorAll('footer a[href*="wa.me"]');[].forEach.call(l,function(a){if(/^\+?\d{10,}$/.test(a.textContent.trim()))a.textContent='Chamar no WhatsApp'});return l.length>0}
     if(!poe()){document.addEventListener('DOMContentLoaded',poe);var n=0,iv=setInterval(function(){if(poe()||++n>40)clearInterval(iv)},250)}})();
   /* Rodapé: logo das faixinhas (o mesmo selo do site atual), centralizado acima da linha de pagamentos/copyright */
   (function(){var SELO='https://crosswalkco.github.io/midia/fotos/selo-rodape.png';
