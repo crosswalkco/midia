@@ -2,6 +2,16 @@
    Lê stories.json (home = vídeos, ig = fotos do Instagram, lookbook = reserva) e catalogo.json (miniaturas).
    Para desligar no site, remova a seção 'home_social' no tema. */
 (function(){
+  /* Ordem dos vídeos: aleatória para cada visitante (fica igual durante a visita).
+     Vídeos com "esgotado":true no stories.json vão sempre para o fim. Evita dois vídeos do mesmo produto lado a lado. */
+  function ordem(L){var ok=L.filter(function(x){return !x.esgotado}),fim=L.filter(function(x){return x.esgotado}),K='cwso_ordem',salvo=null;
+    try{salvo=JSON.parse(sessionStorage.getItem(K)||'null')}catch(e){}
+    if(salvo&&salvo.length===ok.length&&ok.every(function(x){return salvo.indexOf(x.id)>=0})){ok.sort(function(a,b){return salvo.indexOf(a.id)-salvo.indexOf(b.id)})}
+    else{for(var i=ok.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=ok[i];ok[i]=ok[j];ok[j]=t}
+      for(var k=1;k<ok.length;k++){if(ok[k].h&&ok[k].h===ok[k-1].h){for(var m=k+1;m<ok.length;m++){if(ok[m].h!==ok[k-1].h){var u=ok[k];ok[k]=ok[m];ok[m]=u;break}}}}
+      try{sessionStorage.setItem(K,JSON.stringify(ok.map(function(x){return x.id})))}catch(e){}}
+    return ok.concat(fim)}
+
   var B='https://crosswalkco.github.io/midia/',root=document.getElementById('cwso');if(!root||root.dataset.ok)return;root.dataset.ok=1;
   var css=document.createElement('style');css.textContent=[
 '.cwso{padding:48px 0 24px;max-width:100%;overflow:hidden}.cwso-h>*{min-width:0}@media (max-width:520px){.cwso-h h2{font-size:22px}.cwso-h a{font-size:11px}}.cwso[hidden]{display:none}',
@@ -40,7 +50,7 @@
   Promise.all([fetch(B+'stories.json',{cache:'no-cache'}).then(function(r){return r.json()}),fetch(B+'catalogo.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return{produtos:[]}})]).then(function(x){
     var d=x[0],cat={};(x[1].produtos||[]).forEach(function(p){cat[p.h]=p});
     function thumb(s){var p=cat[hOf(s)];return p?p.img:''}
-    var V=d.home||[],F=(d.ig&&d.ig.length?d.ig:d.lookbook)||[];if(!V.length&&!F.length)return;
+    var V=ordem(d.home||[]),F=(d.ig&&d.ig.length?d.ig:d.lookbook)||[];if(!V.length&&!F.length)return;
     root.className='cwso';
     var h=el('div','cwso-h');h.appendChild(el('h2','','@CROSSWALK_CO'));var fl=el('a','','SEGUIR NO INSTAGRAM ↗');fl.href='https://instagram.com/crosswalk_co';fl.target='_blank';fl.rel='noopener';h.appendChild(fl);root.appendChild(h);
     if(V.length){
