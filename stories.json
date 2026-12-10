@@ -33,9 +33,27 @@
         "id": "studios-verde",
         "arroba": "crosswalk_co"
       }
+    ],
+    "baby-tee-refresh-offwhite": [
+      {
+        "id": "fernanda-refresh-offwhite-studios-preta",
+        "arroba": ""
+      }
+    ],
+    "camiseta-studios-preta": [
+      {
+        "id": "fernanda-refresh-offwhite-studios-preta",
+        "arroba": ""
+      }
     ]
   },
   "home": [
+    {
+      "id": "fernanda-refresh-offwhite-studios-preta",
+      "produto": "BABY TEE REFRESH OFFWHITE",
+      "link": "/produtos/baby-tee-refresh-offwhite/",
+      "h": "baby-tee-refresh-offwhite"
+    },
     {
       "id": "dudu-resilience-club-preta",
       "produto": "CAMISETA RESILIENCE CLUB PRETA",
