@@ -63,14 +63,16 @@
         tr.appendChild(it)}
       bar.appendChild(tr);
       var g=document.createElement('div');g.className='cwtg';g.hidden=true;g.setAttribute('aria-live','polite');g.innerHTML='<span class="cwtg-t"></span><div class="cwtg-bar"><i></i></div>';
-      /* dentro da parte fixa do cabeçalho: avisos + logo + menu ficam sempre na tela */
-      var sw=hd.querySelector('.sticky-header-wrapper');
-      if(sw){sw.insertBefore(g,sw.firstChild);sw.insertBefore(bar,sw.firstChild)}else{hd.parentNode.insertBefore(bar,hd);hd.parentNode.insertBefore(g,hd)}
-      if(sw){var ph=hd.querySelector('.sticky-header-placeholder');
-        var ajusta=function(){var db=document.getElementById('draft-bar');/* faixa "Rascunho" só existe no preview */
-          sw.style.top=sw.classList.contains('is-fixed')&&db?db.offsetHeight+'px':'';
-          if(ph&&ph.classList.contains('is-active'))ph.style.height=sw.offsetHeight+'px'};
-        ajusta();window.addEventListener('scroll',ajusta,{passive:true});window.addEventListener('resize',ajusta)}
+      hd.parentNode.insertBefore(bar,hd);hd.parentNode.insertBefore(g,hd);
+      /* depois que o tema monta a parte fixa do cabeçalho, levamos avisos + faixa para dentro dela:
+         assim avisos, logo e menu ficam sempre na tela ao rolar */
+      var encaixa=function(){var sw=hd.querySelector('.sticky-header-wrapper');if(!sw)return false;
+        if(bar.parentNode!==sw){sw.insertBefore(g,sw.firstChild);sw.insertBefore(bar,sw.firstChild)}
+        var ph=hd.querySelector('.sticky-header-placeholder'),db=document.getElementById('draft-bar');/* faixa "Rascunho" só existe no preview */
+        sw.style.top=sw.classList.contains('is-fixed')&&db?db.offsetHeight+'px':'';
+        if(ph&&ph.classList.contains('is-active'))ph.style.height=sw.offsetHeight+'px';return true};
+      encaixa();window.addEventListener('scroll',encaixa,{passive:true});window.addEventListener('resize',encaixa);
+      var tries=0,iv=setInterval(function(){if(encaixa()||++tries>40)clearInterval(iv)},250);
     }
     /* 3) logo 3D */
     [].forEach.call(document.querySelectorAll('header .logo-img'),function(img){
