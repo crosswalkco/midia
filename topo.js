@@ -120,3 +120,14 @@
       var leg=f.querySelector('[class*=legal]');if(leg&&leg.parentNode)leg.parentNode.insertBefore(d,leg);else f.appendChild(d);return true}
     if(!poe()){document.addEventListener('DOMContentLoaded',poe);var n=0,iv=setInterval(function(){if(poe()||++n>40)clearInterval(iv)},250)}})();
 })();
+/* Acessibilidade: o tema Ipanema deixa os links do carrossel com o nome "t:names.slide" (tradução faltando). Troca por um nome que diz para onde o link leva. */
+(function(){
+  function nomeia(){document.querySelectorAll('a[aria-label="t:names.slide"]').forEach(function(a){
+    var h=a.getAttribute('href')||'',n;
+    if(/chat\.whatsapp\.com/.test(h))n='Entrar no grupo de membros no WhatsApp';
+    else if(/mais-vendidos/.test(h))n='Ver os mais vendidos';
+    else if(/pantera/.test(h))n='Ver a coleção Crosswalk x Pantera';
+    else{var p=h.replace(/^https?:\/\/[^\/]+/,'').split('/').filter(Boolean).pop()||'';n=p?'Ver '+p.replace(/-/g,' '):'Ver destaque'}
+    a.setAttribute('aria-label',n)})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',nomeia);else nomeia();
+})();

@@ -35,7 +35,7 @@ function cwtCalcula(a,p,folga,T){
     var ref=mr?mr[0]:'';
     var folgaFotos=null;if(ref){box.querySelector('.cwt-ref').textContent='Referência: '+(ref.charAt(0).toUpperCase()+ref.slice(1)).trim()+'.';
       var mh=ref.match(/(\d)[,.](\d{2})\s*m/),mk=ref.match(/(\d{2,3})\s*kg/i),ms=[0,mr[1]];
-      if(mh&&mk&&ms){var mt=T.filter(function(x){return x.t===ms[1].toUpperCase()})[0];if(mt){folgaFotos=mt.l-cwtMeiaLargura(+mh[1]*100+ +mh[2],+mk[1]);box.querySelector('.cwt-fotos').hidden=false}}}
+      if(mh&&mk&&ms){var mt=T.filter(function(x){return x.t===ms[1].toUpperCase()})[0];if(mt){folgaFotos=mt.l-cwtMeiaLargura(+mh[1]*100+ +mh[2],+mk[1]);box.querySelector('.cwt-fotos').hidden=false;box.querySelector('.cwt-fotos input').checked=true}}}
     var pn=box.querySelector('.cwt-pn'),op=box.querySelector('.cwt-open'),res=box.querySelector('.cwt-res'),modo='corpo';
     op.addEventListener('click',function(){pn.hidden=!pn.hidden;op.setAttribute('aria-expanded',String(!pn.hidden))});
     [].forEach.call(box.querySelectorAll('.cwt-tab'),function(b){b.addEventListener('click',function(){modo=b.dataset.m;[].forEach.call(box.querySelectorAll('.cwt-tab'),function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',String(on))});[].forEach.call(box.querySelectorAll('.cwt-m'),function(m){m.hidden=m.dataset.m!==modo});res.textContent=''})});
