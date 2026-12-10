@@ -37,6 +37,7 @@
 '.cwq-tams{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:0 0 18px}@media (max-width:520px){.cwq-tams{grid-template-columns:repeat(3,1fr)}}',
 '.cwq-tam{border:1px solid #cfc9bb;background:#fff;color:#1A1A1A;padding:18px 0;font:inherit;font-size:18px;font-weight:700;cursor:pointer}.cwq-tam:hover,.cwq-tam:focus-visible,.cwq-tam.on{border-color:#1A1A1A;box-shadow:inset 0 0 0 1px #1A1A1A;outline:none}',
 '.cwq-calc{margin:0 0 14px;font-size:14px}.cwq-calc summary{cursor:pointer;text-decoration:underline;color:#333;margin-bottom:12px}',
+'.cwq-mb{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border:2px solid #111;padding:14px 16px;margin:0 0 18px}.cwq-mb b{display:block;font-size:14px;letter-spacing:.04em;margin-bottom:3px}.cwq-mb span{font-size:13px;opacity:.8}.cwq-mb a{background:#25D366;color:#0b2914;text-decoration:none;font-weight:700;letter-spacing:.06em;padding:11px 16px;font-size:13px;white-space:nowrap}',
 '.cwq-lead{background:#1A1A1A;color:#E9E4D4;padding:18px;margin:0 0 18px}.cwq-lead h4{margin:0 0 4px;font-size:16px;color:#fff;letter-spacing:.02em}.cwq-lead p{margin:0 0 12px;font-size:13px;opacity:.85}',
 '.cwq-lead form{display:flex;gap:8px;flex-wrap:wrap}.cwq-lead input[type=email]{flex:1;min-width:200px;padding:12px;border:1px solid #444;background:#222;color:#fff;font:inherit;font-size:16px}',
 '.cwq-lead button{background:#B51F1F;color:#fff;border:0;padding:12px 18px;font:inherit;font-weight:700;letter-spacing:.06em;cursor:pointer}.cwq-lead small{display:block;margin-top:8px;font-size:11px;opacity:.6}',
@@ -102,7 +103,7 @@
     if(ans.uso==='presente')body.appendChild(el('p','cwq-gift','Vai dar de presente e não sabe o tamanho? Na dúvida, vá de um tamanho acima: com modelagem ampla, fica bom do mesmo jeito. E a troca é fácil.'));
     var ps=(cat||[]).map(function(p,i){return{p:p,s:score(p),i:i}}).sort(function(a,b){return b.s-a.s||a.i-b.i}).slice(0,6),g=el('div','cwq-res');
     ps.forEach(function(x,k){var a=el('a','cwq-p');a.href='/produtos/'+x.p.h+'/';if(k===0)a.appendChild(el('em','','MAIS INDICADA'));var im=el('img');im.src=x.p.img;im.alt=x.p.n;im.loading='lazy';a.appendChild(im);a.appendChild(document.createTextNode(x.p.n));a.appendChild(el('u','','VER PEÇA ›'));g.appendChild(a)});
-    body.appendChild(g);lead();var again=el('button','cwq-again','Refazer o quiz');again.type='button';again.addEventListener('click',function(){ans={};hist=[];step(0)});body.appendChild(again)}
+    body.appendChild(g);lead();membro();var again=el('button','cwq-again','Refazer o quiz');again.type='button';again.addEventListener('click',function(){ans={};hist=[];step(0)});body.appendChild(again)}
   /* captação: e-mail vai para a newsletter da Nuvemshop, com as respostas do quiz na mensagem */
   function lead(){var tx=Object.keys(ans).filter(function(k){return ans[k]}).map(function(k){return k+'='+ans[k]}).join(', ');
     var bx=el('div','cwq-lead');var feito=false;try{feito=!!localStorage.getItem('cwq_lead')}catch(e){}
@@ -115,6 +116,8 @@
       fetch('/',{method:'POST',body:fd,headers:{'Content-Type':'application/x-www-form-urlencoded'},credentials:'same-origin'}).catch(function(){}).then(function(){try{localStorage.setItem('cwq_lead',Date.now())}catch(e){}
         bx.innerHTML='<h4>PRONTO! ✓</h4><p>Sua seleção está salva. A gente te avisa quando chegar peça nova no seu estilo.</p>'})});
     body.appendChild(bx)}
+  /* chamada do grupo de membros (sem cupom: só os benefícios, os mesmos da página Seja um membro) */
+  function membro(){var m=el('div','cwq-mb');m.innerHTML='<div><b>GRUPO DE MEMBROS CROSSWALK · GRÁTIS</b><span>Acesso antecipado aos lançamentos, brindes e promoções só para membros, eventos e bastidores.</span></div><a href="https://chat.whatsapp.com/BMZgE0JbO2F7TgbvWREKIf" target="_blank" rel="noopener">QUERO SER MEMBRO</a>';body.appendChild(m)}
   function open(){var db=document.getElementById('draft-bar');ov.style.top=db?db.offsetHeight+'px':'';/* faixa "Rascunho" só no preview */ov.hidden=false;document.documentElement.style.overflow='hidden';ans={};hist=[];if(cat)step(0);else{body.innerHTML='';body.appendChild(el('p','cwq-step','CARREGANDO...'));load().then(function(){step(0)})}}
   function close(){ov.hidden=true;document.documentElement.style.overflow=''}
   function load(){return fetch(B+'catalogo.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){cat=d.produtos||[]}).catch(function(){cat=[]})}

@@ -70,7 +70,7 @@
       var g=el('div','cwso-g');
       F.slice(0,8).forEach(function(s){
         var t=el('div','cwso-t');var a=el('a','cwso-ph');a.href=link(s.link);a.setAttribute('aria-label',s.produto||'Crosswalk');
-        var im=el('img','cwso-f');im.src=B+s.foto;im.alt=s.produto?'Look com '+s.produto:'Crosswalk';im.loading='lazy';a.appendChild(im);t.appendChild(a);
+        var im=el('img','cwso-f');im.src=B+s.foto+'?v=2';/* ?v força baixar a versão em alta */im.alt=s.produto?'Look com '+s.produto:'Crosswalk';im.loading='lazy';a.appendChild(im);t.appendChild(a);
         if(s.produto){var c=el('a','cwso-chip');c.href=link(s.link);var tb=thumb(s);if(tb){var ti=el('img');ti.src=tb;ti.alt='';ti.loading='lazy';c.appendChild(ti)}c.appendChild(el('span','',s.produto));t.appendChild(c)}
         if(s.post){var ig=el('a','cwso-ig');ig.href=s.post;ig.target='_blank';ig.rel='noopener';ig.setAttribute('aria-label','Ver post no Instagram');ig.innerHTML=IG;t.appendChild(ig)}
         g.appendChild(t)});

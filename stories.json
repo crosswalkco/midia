@@ -20,6 +20,10 @@
       {
         "id": "gi-snake-offwhite",
         "arroba": ""
+      },
+      {
+        "id": "gi-snake-offwhite-provador",
+        "arroba": ""
       }
     ],
     "camiseta-passe-por-isso-offwhite": [
@@ -91,9 +95,10 @@
       "h": "baby-tee-refresh-preta"
     },
     {
-      "id": "gi-provador",
-      "produto": "CAMISETAS CROSSWALK",
-      "link": "/mais-vendidos/"
+      "id": "gi-snake-offwhite-provador",
+      "produto": "CAMISETA SNAKE OFFWHITE",
+      "link": "/produtos/camiseta-snake-offwhite/",
+      "h": "camiseta-snake-offwhite"
     },
     {
       "id": "dudu-resilience-club-preta",
