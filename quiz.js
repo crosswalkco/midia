@@ -1,5 +1,5 @@
-/* Quiz "Encontre sua peça" da Crosswalk (rodada 2, estilo quiz da On).
-   Pergunta ocasião, caimento, altura/peso (opcional), cor e estilo, e devolve peças do catalogo.json
+/* Quiz "Descubra a sua peça ideal" da Crosswalk (rodada 2, estilo quiz da On).
+   Pergunta ocasião, caimento, tamanho (ou altura/peso, opcional), cor e estilo; no fim, pede o e-mail (newsletter), e devolve peças do catalogo.json
    + o tamanho recomendado nas camisetas (mesma conta da calculadora de tamanho).
    Para desligar no site, remova a seção 'home_quiz' no tema. */
 (function(){
@@ -34,6 +34,12 @@
 '.cwq-body-in input{padding:12px;border:1px solid #cfc9bb;font:inherit;font-size:16px;background:#fff}',
 '.cwq-row2{display:flex;gap:10px;flex-wrap:wrap}.cwq-next{background:#1A1A1A;color:#E9E4D4;border:0;padding:14px 22px;font:inherit;font-weight:700;letter-spacing:.06em;cursor:pointer}',
 '.cwq-skip{background:none;border:0;text-decoration:underline;font:inherit;font-size:13px;cursor:pointer;color:#555}',
+'.cwq-tams{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:0 0 18px}@media (max-width:520px){.cwq-tams{grid-template-columns:repeat(3,1fr)}}',
+'.cwq-tam{border:1px solid #cfc9bb;background:#fff;color:#1A1A1A;padding:18px 0;font:inherit;font-size:18px;font-weight:700;cursor:pointer}.cwq-tam:hover,.cwq-tam:focus-visible,.cwq-tam.on{border-color:#1A1A1A;box-shadow:inset 0 0 0 1px #1A1A1A;outline:none}',
+'.cwq-calc{margin:0 0 14px;font-size:14px}.cwq-calc summary{cursor:pointer;text-decoration:underline;color:#333;margin-bottom:12px}',
+'.cwq-lead{background:#1A1A1A;color:#E9E4D4;padding:18px;margin:0 0 18px}.cwq-lead h4{margin:0 0 4px;font-size:16px;color:#fff;letter-spacing:.02em}.cwq-lead p{margin:0 0 12px;font-size:13px;opacity:.85}',
+'.cwq-lead form{display:flex;gap:8px;flex-wrap:wrap}.cwq-lead input[type=email]{flex:1;min-width:200px;padding:12px;border:1px solid #444;background:#222;color:#fff;font:inherit;font-size:16px}',
+'.cwq-lead button{background:#B51F1F;color:#fff;border:0;padding:12px 18px;font:inherit;font-weight:700;letter-spacing:.06em;cursor:pointer}.cwq-lead small{display:block;margin-top:8px;font-size:11px;opacity:.6}',
 '.cwq-err{color:#B51F1F;font-size:12px;margin:0 0 10px;min-height:1em}',
 '.cwq-sz{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;background:#1A1A1A;color:#E9E4D4;padding:16px 18px;margin:6px 0 18px}',
 '.cwq-sz b{grid-row:span 2;font-size:40px;line-height:1;color:#fff}.cwq-sz span{font-size:13px}.cwq-sz small{font-size:12px;opacity:.75}',
@@ -48,28 +54,32 @@
 ].join('\n');document.head.appendChild(css);
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
   root.className='cwq';
-  root.innerHTML='<div class="cwq-cta"><div class="cwq-cta-in"><small>ENCONTRE SUA PEÇA</small><h2>QUAL CROSSWALK É A SUA?</h2><p>5 perguntas rápidas sobre como você usa e como gosta de vestir. No fim, as peças certas e o seu tamanho.</p><ul><li>OCASIÃO</li><li>CAIMENTO</li><li>TAMANHO</li><li>ESTILO</li></ul><button type="button" class="cwq-go">COMEÇAR (1 MIN)</button></div><div class="cwq-cta-img" style="background-image:url('+B+'fotos/ig/Dffx95umM9T.jpg)" aria-hidden="true"></div></div>';
-  var ov=el('div','cwq-ov');ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Encontre sua peça');
+  root.innerHTML='<div class="cwq-cta"><div class="cwq-cta-in"><small>QUIZ CROSSWALK</small><h2>DESCUBRA A SUA PEÇA IDEAL</h2><p>5 perguntas rápidas sobre como você usa e como gosta de vestir. No fim, as peças certas e o seu tamanho.</p><ul><li>OCASIÃO</li><li>CAIMENTO</li><li>TAMANHO</li><li>ESTILO</li></ul><button type="button" class="cwq-go">COMEÇAR (1 MIN)</button></div><div class="cwq-cta-img" style="background-image:url('+B+'fotos/ig/Dffx95umM9T.jpg)" aria-hidden="true"></div></div>';
+  var ov=el('div','cwq-ov');ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Descubra a sua peça ideal');
   ov.innerHTML='<div class="cwq-top"><button type="button" class="cwq-back">‹ Voltar</button><div class="cwq-bar"><i></i></div><button type="button" class="cwq-x" aria-label="Fechar">&#10005;</button></div><div class="cwq-body"><div class="cwq-wrap"></div></div>';
   document.body.appendChild(ov);
   var body=ov.querySelector('.cwq-wrap'),bar=ov.querySelector('.cwq-bar i'),back=ov.querySelector('.cwq-back'),cat=null,ans={},hist=[];
   var Q=[
     {k:'uso',q:'Pra que você quer a peça?',h:'A gente indica peças diferentes pra cada situação.',o:[['dia','Dia a dia','faculdade, trampo, resolver a vida'],['role','Rolê','sair à noite, show, encontro'],['presente','Presente','vou dar pra alguém'],['complemento','Completar o look','boné, shorts ou moletom']]},
     {k:'cai',q:'Como você gosta que a camiseta caia?',h:'Nossas camisetas têm modelagem ampla. Isso muda o tamanho que a gente vai indicar.',o:[['largo','Bem larga','oversized de verdade, ombro caído'],['medida','Na medida','solta, mas sem sobrar'],['justo','Mais justa','perto do corpo'],['baby','Baby tee','curtinha e acinturada']]},
-    {k:'corpo',tipo:'corpo',q:'Qual a sua altura e peso?',h:'Só pra calcular o tamanho. Não guardamos nada.'},
+    {k:'corpo',tipo:'corpo',q:'Qual tamanho você quer?',h:'Escolha o tamanho que você costuma usar.'},
     {k:'cor',q:'Qual cor você mais usa?',h:'',o:[['preto','Preto','não tem erro'],['claro','Claras','offwhite, areia, caqui'],['cor','Com cor','verde, marrom, marinho'],['','Tanto faz','me mostra o melhor']]},
     {k:'est',q:'Que tipo de estampa é a sua cara?',h:'',o:[['logo','Discreta','a marca em destaque, sem exagero'],['arte','Arte nas costas','estampa grande, pra ser notada'],['collab','Edição especial','collabs com parceiros de Ribeirão'],['','Tanto faz','']]}
   ];
-  function pula(i){var q=Q[i];if(!q)return false;if(q.k==='corpo'&&(ans.uso==='complemento'||ans.cai==='baby'))return true;return false}
+  function pula(i){var q=Q[i];if(!q)return false;if(q.k==='corpo'&&ans.uso==='complemento')return true;return false}
   function step(i){if(i>=Q.length){result();return}if(pula(i)){step(i+1);return}
     hist.push(i);back.hidden=hist.length<2;var q=Q[i];bar.style.width=(i/Q.length*100)+'%';body.innerHTML='';
     body.appendChild(el('p','cwq-step','PERGUNTA '+(i+1)+' DE '+Q.length));body.appendChild(el('h3','cwq-q',q.q));if(q.h)body.appendChild(el('p','cwq-help',q.h));
     if(q.tipo==='corpo'){
-      var w=el('div','cwq-body-in');w.innerHTML='<label>Altura (cm)<input type="number" inputmode="numeric" min="130" max="220" placeholder="175" class="cwq-a"></label><label>Peso (kg)<input type="number" inputmode="numeric" min="35" max="200" placeholder="70" class="cwq-pe"></label>';body.appendChild(w);
-      var er=el('p','cwq-err');body.appendChild(er);var r2=el('div','cwq-row2'),nx=el('button','cwq-next','CONTINUAR');nx.type='button';var sk=el('button','cwq-skip','Pular esta pergunta');sk.type='button';r2.appendChild(nx);r2.appendChild(sk);body.appendChild(r2);
-      if(ans.a){w.querySelector('.cwq-a').value=ans.a;w.querySelector('.cwq-pe').value=ans.p}
-      nx.addEventListener('click',function(){var a=+w.querySelector('.cwq-a').value,p=+w.querySelector('.cwq-pe').value;if(!(a>=130&&a<=220&&p>=35&&p<=200)){er.textContent='Preencha altura em cm (ex.: 175) e peso em kg (ex.: 70).';return}ans.a=a;ans.p=p;step(i+1)});
-      sk.addEventListener('click',function(){ans.a=ans.p=0;step(i+1)});w.querySelector('input').focus();return}
+      var tz=el('div','cwq-tams');TAB.forEach(function(t){var b=el('button','cwq-tam'+(ans.t===t[0]?' on':''),t[0]);b.type='button';b.addEventListener('click',function(){ans.t=t[0];ans.a=ans.p=0;step(i+1)});tz.appendChild(b)});body.appendChild(tz);
+      if(ans.cai==='baby'){var sk0=el('button','cwq-skip','Ainda não sei, pular');sk0.type='button';sk0.addEventListener('click',function(){ans.t='';step(i+1)});body.appendChild(sk0);return}
+      var dt=el('details','cwq-calc');dt.appendChild(el('summary','','Não sabe o seu tamanho? Calcule pela altura e peso'));
+      var w=el('div','cwq-body-in');w.innerHTML='<label>Altura (cm)<input type="number" inputmode="numeric" min="130" max="220" placeholder="175" class="cwq-a"></label><label>Peso (kg)<input type="number" inputmode="numeric" min="35" max="200" placeholder="70" class="cwq-pe"></label>';dt.appendChild(w);
+      var er=el('p','cwq-err');dt.appendChild(er);var r2=el('div','cwq-row2'),nx=el('button','cwq-next','CALCULAR');nx.type='button';r2.appendChild(nx);dt.appendChild(r2);
+      dt.appendChild(el('p','cwq-help','Só pra calcular o tamanho. Não guardamos nada.'));body.appendChild(dt);
+      if(ans.a){w.querySelector('.cwq-a').value=ans.a;w.querySelector('.cwq-pe').value=ans.p;dt.open=true}
+      nx.addEventListener('click',function(){var a=+w.querySelector('.cwq-a').value,p=+w.querySelector('.cwq-pe').value;if(!(a>=130&&a<=220&&p>=35&&p<=200)){er.textContent='Preencha altura em cm (ex.: 175) e peso em kg (ex.: 70).';return}ans.a=a;ans.p=p;ans.t='';step(i+1)});
+      var sk=el('button','cwq-skip','Pular esta pergunta');sk.type='button';sk.addEventListener('click',function(){ans.a=ans.p=0;ans.t='';step(i+1)});body.appendChild(sk);return}
     var g=el('div','cwq-ops');
     q.o.forEach(function(o){var b=el('button','cwq-op',o[1]);b.type='button';if(o[2])b.appendChild(el('small','',o[2]));b.addEventListener('click',function(){ans[q.k]=o[0];step(i+1)});g.appendChild(b)});
     body.appendChild(g);var f=g.querySelector('button');f&&f.focus()}
@@ -86,12 +96,25 @@
     body.appendChild(el('p','cwq-step','SEU RESULTADO'));body.appendChild(el('h3','cwq-q','Separamos estas pra você'));
     var nomes={dia:'Dia a dia',role:'Rolê',presente:'Presente',complemento:'Completar o look',largo:'Caimento bem largo',medida:'Caimento na medida',justo:'Caimento mais justo',baby:'Baby tee',preto:'Preto',claro:'Cores claras',cor:'Com cor',logo:'Estampa discreta',arte:'Arte nas costas',collab:'Edição especial'};
     var why=el('ul','cwq-why');['uso','cai','cor','est'].forEach(function(k){if(ans[k]&&nomes[ans[k]])why.appendChild(el('li','',nomes[ans[k]]))});body.appendChild(why);
-    if(ans.a&&ans.cai&&FOLGA[ans.cai]){var t=tamanho(ans.a,ans.p,ans.cai),z=el('div','cwq-sz');z.appendChild(el('b','',t.t));
+    if(ans.t){var z0=el('div','cwq-sz');z0.appendChild(el('b','',ans.t));z0.appendChild(el('span','','O tamanho que você escolheu.'));z0.appendChild(el('small','','As peças abaixo têm tabela de medidas na página de cada produto.'));body.appendChild(z0)}
+    else if(ans.a&&ans.cai&&FOLGA[ans.cai]){var t=tamanho(ans.a,ans.p,ans.cai),z=el('div','cwq-sz');z.appendChild(el('b','',t.t));
       z.appendChild(el('span','','Seu tamanho nas camisetas, com '+nomes[ans.cai].toLowerCase()+'.'));z.appendChild(el('small','',t.max?'É o nosso maior tamanho e deve vestir mais rente ao corpo.':'Peça com '+t.l+' cm de largura. Confira a tabela de cada produto: algumas modelagens variam.'));body.appendChild(z)}
     if(ans.uso==='presente')body.appendChild(el('p','cwq-gift','Vai dar de presente e não sabe o tamanho? Na dúvida, vá de um tamanho acima: com modelagem ampla, fica bom do mesmo jeito. E a troca é fácil.'));
     var ps=(cat||[]).map(function(p,i){return{p:p,s:score(p),i:i}}).sort(function(a,b){return b.s-a.s||a.i-b.i}).slice(0,6),g=el('div','cwq-res');
     ps.forEach(function(x,k){var a=el('a','cwq-p');a.href='/produtos/'+x.p.h+'/';if(k===0)a.appendChild(el('em','','MAIS INDICADA'));var im=el('img');im.src=x.p.img;im.alt=x.p.n;im.loading='lazy';a.appendChild(im);a.appendChild(document.createTextNode(x.p.n));a.appendChild(el('u','','VER PEÇA ›'));g.appendChild(a)});
-    body.appendChild(g);var again=el('button','cwq-again','Refazer o quiz');again.type='button';again.addEventListener('click',function(){ans={};hist=[];step(0)});body.appendChild(again)}
+    body.appendChild(g);lead();var again=el('button','cwq-again','Refazer o quiz');again.type='button';again.addEventListener('click',function(){ans={};hist=[];step(0)});body.appendChild(again)}
+  /* captação: e-mail vai para a newsletter da Nuvemshop, com as respostas do quiz na mensagem */
+  function lead(){var tx=Object.keys(ans).filter(function(k){return ans[k]}).map(function(k){return k+'='+ans[k]}).join(', ');
+    var bx=el('div','cwq-lead');var feito=false;try{feito=!!localStorage.getItem('cwq_lead')}catch(e){}
+    if(feito){bx.appendChild(el('h4','','Você já recebe as novidades da Crosswalk.'));bx.appendChild(el('p','','Quando chegar peça nova no seu estilo e tamanho, você fica sabendo primeiro.'));body.appendChild(bx);return}
+    bx.innerHTML='<h4>RECEBA SUA SELEÇÃO NO E-MAIL</h4><p>E seja avisado primeiro quando chegar peça nova no seu estilo e tamanho.</p><form novalidate><input type="email" name="email" placeholder="seuemail@exemplo.com" autocomplete="email" aria-label="Seu e-mail" required><input type="text" name="winnie-pooh" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><button type="submit">QUERO RECEBER</button></form><small>Ao enviar, você aceita receber novidades da Crosswalk por e-mail. Dá para sair quando quiser.</small><p class="cwq-err" style="color:#ff8a80;margin:6px 0 0"></p>';
+    var f=bx.querySelector('form'),er=bx.querySelector('.cwq-err');
+    f.addEventListener('submit',function(e){e.preventDefault();var em=f.email.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){er.textContent='Confira o seu e-mail.';return}
+      var b=f.querySelector('button');b.disabled=true;b.textContent='ENVIANDO...';
+      var fd=new URLSearchParams({email:em,'winnie-pooh':f['winnie-pooh'].value,name:'Quiz do site',message:'Quiz do site · '+tx,type:'newsletter',contact:'Enviar'});
+      fetch('/',{method:'POST',body:fd,headers:{'Content-Type':'application/x-www-form-urlencoded'},credentials:'same-origin'}).catch(function(){}).then(function(){try{localStorage.setItem('cwq_lead',Date.now())}catch(e){}
+        bx.innerHTML='<h4>PRONTO! ✓</h4><p>Sua seleção está salva. A gente te avisa quando chegar peça nova no seu estilo.</p>'})});
+    body.appendChild(bx)}
   function open(){ov.hidden=false;document.documentElement.style.overflow='hidden';ans={};hist=[];if(cat)step(0);else{body.innerHTML='';body.appendChild(el('p','cwq-step','CARREGANDO...'));load().then(function(){step(0)})}}
   function close(){ov.hidden=true;document.documentElement.style.overflow=''}
   function load(){return fetch(B+'catalogo.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){cat=d.produtos||[]}).catch(function(){cat=[]})}

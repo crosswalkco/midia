@@ -36,29 +36,23 @@
     ],
     "baby-tee-refresh-offwhite": [
       {
-        "id": "fernanda-refresh-offwhite-studios-preta",
+        "id": "fernanda-baby-tee-refresh-offwhite",
         "arroba": ""
       }
     ],
     "camiseta-studios-preta": [
       {
-        "id": "fernanda-refresh-offwhite-studios-preta",
+        "id": "fernanda-studios-preta",
         "arroba": ""
       }
     ]
   },
   "home": [
     {
-      "id": "fernanda-refresh-offwhite-studios-preta",
+      "id": "fernanda-baby-tee-refresh-offwhite",
       "produto": "BABY TEE REFRESH OFFWHITE",
       "link": "/produtos/baby-tee-refresh-offwhite/",
       "h": "baby-tee-refresh-offwhite"
-    },
-    {
-      "id": "dudu-resilience-club-preta",
-      "produto": "CAMISETA RESILIENCE CLUB PRETA",
-      "link": "/produtos/camiseta-resilience-club-preta/",
-      "h": "camiseta-resilience-club-preta"
     },
     {
       "id": "amanda-baby-tee-refresh-preta",
@@ -79,6 +73,12 @@
       "h": "camiseta-passe-por-isso-offwhite"
     },
     {
+      "id": "fernanda-studios-preta",
+      "produto": "CAMISETA STUDIOS PRETA",
+      "link": "/produtos/camiseta-studios-preta/",
+      "h": "camiseta-studios-preta"
+    },
+    {
       "id": "studios-verde",
       "produto": "CAMISETA STUDIOS VERDE",
       "link": "/produtos/camiseta-studios-verde/",
@@ -94,6 +94,12 @@
       "id": "gi-provador",
       "produto": "CAMISETAS CROSSWALK",
       "link": "/mais-vendidos/"
+    },
+    {
+      "id": "dudu-resilience-club-preta",
+      "produto": "CAMISETA RESILIENCE CLUB PRETA",
+      "link": "/produtos/camiseta-resilience-club-preta/",
+      "h": "camiseta-resilience-club-preta"
     }
   ],
   "lookbook": [

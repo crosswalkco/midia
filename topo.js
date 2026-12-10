@@ -39,7 +39,7 @@
 '.cart-summary-gift-promotion-bar,[data-store="product-gift-promotion"]{display:none!important}',
 /* logo 3D */
 '.cwlg{display:inline-block;perspective:700px;line-height:0}',
-'.cwlg-in{position:relative;display:inline-block;transform-style:preserve-3d;animation:cwlg-turn 9s cubic-bezier(.65,0,.35,1) infinite;transition:transform .2s}',
+'.cwlg-in{position:relative;display:inline-block;transform-style:preserve-3d;animation:cwlg-turn 7s cubic-bezier(.65,0,.35,1) infinite;transition:transform .2s}',
 '.cwlg-in img{display:block;position:relative;backface-visibility:hidden;-webkit-backface-visibility:hidden}',
 '.cwlg-in .cwlg-l{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:brightness(0) invert(.62);opacity:1;pointer-events:none}',
 '.cwlg-in .cwlg-b{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:rotateY(180deg) translateZ(4px);pointer-events:none}',
@@ -63,7 +63,14 @@
         tr.appendChild(it)}
       bar.appendChild(tr);
       var g=document.createElement('div');g.className='cwtg';g.hidden=true;g.setAttribute('aria-live','polite');g.innerHTML='<span class="cwtg-t"></span><div class="cwtg-bar"><i></i></div>';
-      hd.parentNode.insertBefore(bar,hd);hd.parentNode.insertBefore(g,hd);
+      /* dentro da parte fixa do cabeçalho: avisos + logo + menu ficam sempre na tela */
+      var sw=hd.querySelector('.sticky-header-wrapper');
+      if(sw){sw.insertBefore(g,sw.firstChild);sw.insertBefore(bar,sw.firstChild)}else{hd.parentNode.insertBefore(bar,hd);hd.parentNode.insertBefore(g,hd)}
+      if(sw){var ph=hd.querySelector('.sticky-header-placeholder');
+        var ajusta=function(){var db=document.getElementById('draft-bar');/* faixa "Rascunho" só existe no preview */
+          sw.style.top=sw.classList.contains('is-fixed')&&db?db.offsetHeight+'px':'';
+          if(ph&&ph.classList.contains('is-active'))ph.style.height=sw.offsetHeight+'px'};
+        ajusta();window.addEventListener('scroll',ajusta,{passive:true});window.addEventListener('resize',ajusta)}
     }
     /* 3) logo 3D */
     [].forEach.call(document.querySelectorAll('header .logo-img'),function(img){

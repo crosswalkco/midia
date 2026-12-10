@@ -1,5 +1,5 @@
 /* Raspadinha de cupom da Crosswalk (rodada 2).
-   - Aparece depois de 6 s (ou ao rolar até a metade). Se a pessoa fechar, volta depois de HORAS_VOLTA horas.
+   - Aparece 2 s depois de entrar, em toda visita nova. Se a pessoa fechar, só volta na próxima visita. ?raspadinha=1 na URL força aparecer.
    - Pede só o e-mail (vai para a newsletter da Nuvemshop).
    - Prêmio aleatório de 5% a 15% (tabela PESOS). Cada valor é um cupom RASPA5 ... RASPA15 (só primeira compra).
    - O cupom é aplicado sozinho pelo link nativo da Nuvemshop /discount/CODIGO (vale quando a pessoa põe algo no carrinho).
@@ -7,13 +7,14 @@
    Para desligar no site, remova as seções 'Raspadinha' do tema. */
 (function(){
   if(window.__cwr3)return;window.__cwr3=1;
-  var HORAS_VOLTA=6, ESPERA_MS=6000;
+  var ESPERA_MS=2000; /* aparece em toda visita nova (sessão do navegador); fechou, só volta na próxima visita */
   var WHATS='5516992422331', MSG_WHATS='Quero fazer parte do grupo de membros e garantir benefícios';
   var PESOS={5:18,6:14,7:12,8:12,9:10,10:10,11:7,12:6,13:5,14:3,15:3};
   var FOTO='https://crosswalkco.github.io/midia/fotos/ig/DfajMFhkQMd.jpg';
   var K='cw_rasp3',st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
   function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
   if(/\/(checkout|carrinho|cart|account|conta)/.test(location.pathname))return;
+  if(/[?&]raspadinha\b/.test(location.search)){st={};save();try{localStorage.removeItem('cw_rasp');sessionStorage.removeItem('cw_rasp3_s')}catch(e){}} /* ?raspadinha=1 mostra de novo (para conferir) */
   try{var velho=JSON.parse(localStorage.getItem('cw_rasp')||'{}');if(velho.ok&&!st.p)return}catch(e){} /* já se cadastrou na versão 1 */
   function sorteia(){var t=0,k,r;for(k in PESOS)t+=PESOS[k];r=Math.random()*t;for(k in PESOS){r-=PESOS[k];if(r<0)return +k}return 5}
   function codigo(p){return 'RASPA'+p}
@@ -73,12 +74,12 @@
   function mostraPill(){if(!st.p||st.semPill)return;pill.innerHTML='SEU CUPOM: <b>'+st.p+'% OFF</b>';pill.hidden=false}
   pill.addEventListener('click',function(){pill.hidden=true;ov.hidden=false;etapa2(true)});
   var shown=false;function show(){if(shown)return;shown=true;ov.hidden=false;var i=ov.querySelector('input[name=email]');setTimeout(function(){i&&i.focus()},50)}
-  function close(){ov.hidden=true;if(st.p){mostraPill()}else{st.fechou=Date.now();save()}}
+  function close(){ov.hidden=true;if(st.p){mostraPill()}else{try{sessionStorage.setItem('cw_rasp3_s','1')}catch(e){}}}
   ov.querySelector('.cwr3-x').addEventListener('click',close);
   ov.addEventListener('click',function(e){if(e.target===ov)close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)close()});
   if(st.p){mostraPill();return}
-  if(st.fechou&&Date.now()-st.fechou<HORAS_VOLTA*36e5)return;
+  try{if(sessionStorage.getItem('cw_rasp3_s'))return}catch(e){}
   setTimeout(show,ESPERA_MS);
   window.addEventListener('scroll',function on(){if(window.scrollY>(document.body.scrollHeight-innerHeight)*0.45){window.removeEventListener('scroll',on);setTimeout(show,800)}},{passive:true});
   var f=ov.querySelector('.cwr3-f'),err=ov.querySelector('.cwr3-err');
