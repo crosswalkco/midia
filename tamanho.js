@@ -33,7 +33,7 @@ function cwtCalcula(a,p,folga,T){
     /* aceita "veste GG", "veste o G", "veste camiseta M", "usa uma camiseta G"; corta a frase logo depois do tamanho */
     var mr=document.body.innerText.match(/[OA] model[oa] (?:possui|tem|mede)[^.\n]{0,80}?(?:veste|usa)\s+(?:uma\s+|o\s+)?(?:camiseta\s+)?(?:tamanho\s+)?(XGGG|XGG|GG|PP|P|M|G|ÚNICO|UNICO)(?![A-Za-zÀ-ú])/i);
     var ref=mr?mr[0]:'';
-    var folgaFotos=null;if(ref){box.querySelector('.cwt-ref').textContent='Referência: '+ref.charAt(0).toUpperCase()+ref.slice(1).trim()+'.';
+    var folgaFotos=null;if(ref){box.querySelector('.cwt-ref').textContent='Referência: '+(ref.charAt(0).toUpperCase()+ref.slice(1)).trim()+'.';
       var mh=ref.match(/(\d)[,.](\d{2})\s*m/),mk=ref.match(/(\d{2,3})\s*kg/i),ms=[0,mr[1]];
       if(mh&&mk&&ms){var mt=T.filter(function(x){return x.t===ms[1].toUpperCase()})[0];if(mt){folgaFotos=mt.l-cwtMeiaLargura(+mh[1]*100+ +mh[2],+mk[1]);box.querySelector('.cwt-fotos').hidden=false}}}
     var pn=box.querySelector('.cwt-pn'),op=box.querySelector('.cwt-open'),res=box.querySelector('.cwt-res'),modo='corpo';
