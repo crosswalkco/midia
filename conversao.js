@@ -30,7 +30,7 @@
     var form=add.closest('form')||add.parentNode;
     var tr=document.createElement('ul');tr.className='cwcv-tr';
     tr.innerHTML='<li><i>🚚</i><b>Frete R$9,90</b>para todo o Brasil</li><li><i>🎁</i><b>Camiseta grátis</b>acima de R$599</li><li><i>🔒</i><b>Compra segura</b>site protegido</li>';
-    var alvo=add.closest('.row,.form-row,div')||add;alvo.parentNode.insertBefore(tr,alvo.nextSibling);
+    var alvo=add;while(alvo.parentNode&&alvo.parentNode!==form&&alvo.parentNode!==document.body)alvo=alvo.parentNode;/* bloco do botão inteiro, direto dentro do formulário */alvo.parentNode.insertBefore(tr,alvo.nextSibling);
     var nome=(document.querySelector('h1')||{}).textContent||'';
     var precoEl=document.querySelector('.js-price-display');
     var bar=document.createElement('div');bar.className='cwcv-bar';
