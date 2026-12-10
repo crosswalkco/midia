@@ -40,7 +40,7 @@
     preco();if(precoEl)new MutationObserver(preco).observe(precoEl,{childList:true,characterData:true,subtree:true});
     document.body.appendChild(bar);
     bar.querySelector('button').addEventListener('click',function(){
-      var sel=form.querySelector('.js-variation-option, .js-insta-variant')||add;
+      var gs=document.querySelectorAll('.js-product-variants-group'),sel=null;for(var i=0;i<gs.length;i++){if(gs[i].offsetParent!==null){sel=gs[i];break}}sel=sel||add;
       var y=sel.getBoundingClientRect().top+scrollY-140;window.scrollTo({top:y,behavior:'smooth'});
       setTimeout(function(){sel.classList.remove('cwcv-pulse');void sel.offsetWidth;sel.classList.add('cwcv-pulse')},500)});
     function sb(){var r=add.getBoundingClientRect();var fora=r.bottom<0||r.top>innerHeight;var on=fora&&scrollY>300;bar.classList.toggle('on',on);document.body.classList.toggle('cwcv-on',on&&innerWidth<=820)}
