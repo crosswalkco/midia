@@ -16,7 +16,6 @@
 '.cwq-cta small{font-size:11px;letter-spacing:.18em;color:#E0473C;font-weight:700}',
 '.cwq-cta h2{margin:0;color:#E9E4D4;font-size:28px;line-height:1.05}.cwq-cta p{margin:0;max-width:460px;font-size:14px;opacity:.85}',
 '.cwq-cta ul{margin:4px 0 6px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}.cwq-cta li{font-size:11px;letter-spacing:.06em;border:1px solid #555;padding:4px 8px}',
-'.cwq-mos{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#F1EEE3;padding:0}.cwq-mos img{width:100%;height:100%;aspect-ratio:1;object-fit:contain;background:#F1EEE3;display:block}',
 '.cwq-cta-img{background:#333 center/cover no-repeat;min-height:220px}',
 '.cwq-go{align-self:flex-start;background:#B51F1F;color:#fff;border:0;padding:14px 22px;font:inherit;font-weight:700;letter-spacing:.06em;cursor:pointer}',
 '.cwq-ov{position:fixed;inset:0;z-index:99998;background:#F4F1EA;display:flex;flex-direction:column}.cwq-ov[hidden]{display:none}',
@@ -56,7 +55,7 @@
 ].join('\n');document.head.appendChild(css);
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
   root.className='cwq';
-  root.innerHTML='<div class="cwq-cta"><div class="cwq-cta-in"><small>QUIZ CROSSWALK</small><h2>DESCUBRA A SUA PEÇA IDEAL</h2><p>5 perguntas rápidas sobre como você usa e como gosta de vestir. No fim, as peças certas e o seu tamanho.</p><ul><li>OCASIÃO</li><li>CAIMENTO</li><li>TAMANHO</li><li>ESTILO</li></ul><button type="button" class="cwq-go">COMEÇAR (1 MIN)</button></div><div class="cwq-cta-img cwq-mos" aria-hidden="true"><img src="https://acdn-us.mitiendanube.com/stores/001/542/925/products/ref8offwhitecostas2-27e1459e8ebe1bbe3517706834674194-640-0.webp" alt="" loading="lazy"><img src="https://acdn-us.mitiendanube.com/stores/001/542/925/products/ref1pretacostas-f2bd0f2cd7cb2216c517706807209409-640-0.webp" alt="" loading="lazy"><img src="https://acdn-us.mitiendanube.com/stores/001/542/925/products/ref3marromcostas-b25e0ae43ac3427d6d17706809762365-640-0.webp" alt="" loading="lazy"><img src="https://acdn-us.mitiendanube.com/stores/001/542/925/products/bbtee1offwhitefrente-0ecb494621d2b59ecf17706753772063-640-0.webp" alt="" loading="lazy"></div></div>';
+  root.innerHTML='<div class="cwq-cta"><div class="cwq-cta-in"><small>QUIZ CROSSWALK</small><h2>DESCUBRA A SUA PEÇA IDEAL</h2><p>5 perguntas rápidas sobre como você usa e como gosta de vestir. No fim, as peças certas e o seu tamanho.</p><ul><li>OCASIÃO</li><li>CAIMENTO</li><li>TAMANHO</li><li>ESTILO</li></ul><button type="button" class="cwq-go">COMEÇAR (1 MIN)</button></div><div class="cwq-cta-img" style="background-image:url('+B+'fotos/quiz-new-beginnings.jpg)" aria-hidden="true"></div></div>';
   var ov=el('div','cwq-ov');ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Descubra a sua peça ideal');
   ov.innerHTML='<div class="cwq-top"><button type="button" class="cwq-back">‹ Voltar</button><div class="cwq-bar"><i></i></div><button type="button" class="cwq-x" aria-label="Fechar">&#10005;</button></div><div class="cwq-body"><div class="cwq-wrap"></div></div>';
   document.body.appendChild(ov);

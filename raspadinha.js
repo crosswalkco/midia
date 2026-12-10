@@ -1,7 +1,7 @@
 /* Raspadinha de cupom da Crosswalk (rodada 2).
    - Aparece 2 s depois de entrar, em toda visita nova. Se a pessoa fechar, só volta na próxima visita. ?raspadinha=1 na URL força aparecer.
    - Pede só o e-mail (vai para a newsletter da Nuvemshop).
-   - Prêmio aleatório de 5% a 15% (tabela PESOS). Cada valor tem um cupom próprio, difícil de adivinhar (CODS; só primeira compra).
+   - Prêmio aleatório de 5% a 15% (tabela PESOS). Cada valor tem um cupom próprio, difícil de adivinhar (CODS; vale para todos, inclusive quem já comprou).
    - O cupom é aplicado sozinho pelo link nativo da Nuvemshop /discount/CODIGO (vale quando a pessoa põe algo no carrinho).
    - Depois de raspar: bloco do grupo de membros (benefícios + link do grupo no WhatsApp). Sem segundo cupom.
    - Fechou sem pegar o cupom: fica um botão "RASPE E GANHE" no canto para reabrir. O aviso do topo também abre.
@@ -66,7 +66,7 @@
     '<div class="cwr3-s2" hidden><p class="cwr3-k">AGORA É COM VOCÊ</p><h2>RASPE AQUI</h2>'+
       '<div class="cwr3-card"><div class="cwr3-prize"><b class="cwr3-pv"></b><span>DE DESCONTO NO SEU PEDIDO</span></div><canvas class="cwr3-cv" aria-label="Área para raspar"></canvas></div>'+
       '<div class="cwr3-done" hidden><div class="cwr3-cod"><span>Cupom <strong class="cwr3-cc"></strong></span><button type="button" class="cwr3-copy">copiar</button></div>'+
-      '<p class="cwr3-ok">✓ Já aplicamos no seu carrinho. É só escolher as peças.</p><p class="cwr3-lg">Cupom de uso único, válido para quem ainda não comprou no site.</p>'+
+      '<p class="cwr3-ok">✓ Já aplicamos no seu carrinho. É só escolher as peças.</p>'+
       '<div class="cwr3-mb"><p class="cwr3-k">GRUPO DE MEMBROS · GRÁTIS</p><ul><li>Acesso antecipado aos lançamentos</li><li>Brindes e promoções só para membros</li><li>Eventos exclusivos e bastidores</li></ul>'+
       '<a class="cwr3-b cwr3-wa" target="_blank" rel="noopener" href="'+waHref+'">'+WA+'QUERO SER MEMBRO</a></div></div>'+
       '<button type="button" class="cwr3-skip">Revelar sem raspar</button></div>'+
