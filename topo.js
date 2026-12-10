@@ -40,8 +40,8 @@
 /* logo 3D */
 '.cwlg{display:inline-block;perspective:700px;line-height:0}',
 '.cwlg-in{position:relative;display:inline-block;transform-style:preserve-3d;animation:cwlg-turn 9s cubic-bezier(.65,0,.35,1) infinite;transition:transform .2s}',
-'.cwlg-in img{display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden}',
-'.cwlg-in .cwlg-l{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:brightness(.35) saturate(1.2);opacity:.95;pointer-events:none}',
+'.cwlg-in img{display:block;position:relative;backface-visibility:hidden;-webkit-backface-visibility:hidden}',
+'.cwlg-in .cwlg-l{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:brightness(0) invert(.62);opacity:1;pointer-events:none}',
 '.cwlg-in .cwlg-b{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:rotateY(180deg) translateZ(4px);pointer-events:none}',
 '.cwlg:hover .cwlg-in{animation-play-state:paused}',
 '@keyframes cwlg-turn{0%,62%{transform:rotateY(0) rotateX(0)}70%{transform:rotateY(-14deg) rotateX(6deg)}86%{transform:rotateY(180deg) rotateX(-4deg)}94%,100%{transform:rotateY(360deg) rotateX(0)}}',
