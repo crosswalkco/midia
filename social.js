@@ -13,6 +13,8 @@
     return ok.concat(fim)}
 
   var B='https://crosswalkco.github.io/midia/',root=document.getElementById('cwso');if(!root||root.dataset.ok)return;root.dataset.ok=1;
+  /* ARARA: arara virtual logo abaixo desta seção (arara.js). Para tirar do site, apague esta linha. */
+  if(!document.getElementById('cwa-home')){var ar=document.createElement('div');ar.id='cwa-home';root.parentNode.insertBefore(ar,root.nextSibling);var sa=document.createElement('script');sa.src=B+'arara.js';sa.defer=true;document.head.appendChild(sa)}
   var css=document.createElement('style');css.textContent=[
 '.cwso{padding:48px 0 24px;max-width:100%;overflow:hidden}.cwso-h>*{min-width:0}@media (max-width:520px){.cwso-h h2{font-size:22px}.cwso-h a{font-size:11px}}.cwso[hidden]{display:none}',
 '.cwso-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:0 16px 18px}',
