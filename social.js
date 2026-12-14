@@ -52,7 +52,7 @@
   Promise.all([fetch(B+'stories.json',{cache:'no-cache'}).then(function(r){return r.json()}),fetch(B+'catalogo.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return{produtos:[]}})]).then(function(x){
     var d=x[0],cat={};(x[1].produtos||[]).forEach(function(p){cat[p.h]=p});
     function thumb(s){var p=cat[hOf(s)];return p?p.img:''}
-    var V=ordem(d.home||[]),F=(d.ig&&d.ig.length?d.ig:d.lookbook)||[];if(!V.length&&!F.length)return;
+    var V=ordem(d.home||[]),F=[];/* FOTOS DO INSTAGRAM desligadas em 14/12/2026 (Nathan vai repensar). Para voltar: troque F=[] por F=(d.ig&&d.ig.length?d.ig:d.lookbook)||[] */if(!V.length&&!F.length)return;
     root.className='cwso';
     /* sem título em cima (pedido do Nathan) */
     if(V.length){
