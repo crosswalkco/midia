@@ -1,7 +1,7 @@
 /* Raspadinha de cupom da Crosswalk (rodada 2).
    - Aparece em toda visita nova (home 2 s, categoria 6 s, produto 15 s). Se a pessoa fechar, só volta na próxima visita. ?raspadinha=1 na URL força aparecer.
    - Pede só o e-mail (vai para a newsletter da Nuvemshop).
-   - Prêmio aleatório de 5% a 12% (tabela PESOS; até 14/12/2026 ia até 15%). Cada valor tem um cupom próprio, difícil de adivinhar (CODS; vale para todos, inclusive quem já comprou).
+   - Prêmio aleatório de 5% a 11% (tabela PESOS; até 14/12/2026 ia até 15%, até 15/12 até 12%; quem ganhou mais vê 11%). Cada valor tem um cupom próprio, difícil de adivinhar (CODS; vale para todos, inclusive quem já comprou).
    - O cupom é aplicado sozinho pelo link nativo da Nuvemshop /discount/CODIGO (vale quando a pessoa põe algo no carrinho).
    - Depois de raspar: bloco do grupo de membros (benefícios + link do grupo no WhatsApp). Sem segundo cupom.
    - Fechou sem pegar o cupom: fica um botão "RASPE E GANHE" no canto para reabrir. O aviso do topo também abre.
@@ -10,9 +10,10 @@
   if(window.__cwr3)return;window.__cwr3=1;
   /* home: 2 s; categoria: 6 s; produto: 15 s, para não cobrir a peça logo de cara */
   var ESPERA_MS=/^\/produtos\/[^\/]+/.test(location.pathname)?15000:(location.pathname==='/'?2000:6000);
-  var PESOS={5:18,6:14,7:12,8:12,9:10,10:10,11:7,12:6};
+  var PESOS={5:18,6:14,7:12,8:12,9:10,10:10,11:7};
   var FOTO='https://crosswalkco.github.io/midia/fotos/ig/DfajMFhkQMd.jpg';
   var K='cw_rasp3',st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+  if(st.p>11){st.p=11;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}} /* desde 15/12/2026 o máximo é 11% (cupons de 12% a 15% desativados) */
   function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
   if(/\/(checkout|carrinho|cart|account|conta)/.test(location.pathname))return;
   if(/[?&]raspadinha\b/.test(location.search)){st={};save();try{localStorage.removeItem('cw_rasp');sessionStorage.removeItem('cw_rasp3_s')}catch(e){}} /* ?raspadinha=1 mostra de novo (para conferir) */
