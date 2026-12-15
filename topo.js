@@ -6,6 +6,15 @@
    (Marketing > Promoções). Os dois precisam combinar antes de publicar o tema. */
 (function(){
   if(window.__cwTopo)return;window.__cwTopo=1;
+  /* Opções pela URL do próprio script (só o tema que passar os parâmetros muda; sem parâmetro fica como sempre):
+     cor=1A1A1A      cor de fundo da barra de avisos
+     pv=2026-12-16T18:30&pvfim=2026-12-16T19:00   contagem da pré-venda de membros (só aparece nessa janela)
+     Para testar outro horário: ?agora=2026-12-16T18:40 na URL da página. */
+  var CFG={};try{var me=document.currentScript||document.querySelector('script[src*="midia/topo.js"]');new URL(me.src).searchParams.forEach(function(v,k){CFG[k]=v})}catch(e){}
+  var COR=/^[0-9a-fA-F]{6}$/.test(CFG.cor||'')?'#'+CFG.cor:'';
+  function hora(q){return new Date(q+(q.length<=16?':00-03:00':'')).getTime()}
+  var DESVIO=0;try{var qa=new URLSearchParams(location.search).get('agora');if(qa)DESVIO=hora(qa)-Date.now()}catch(e){}
+  var PV=CFG.pv?hora(CFG.pv):0,PVFIM=CFG.pvfim?hora(CFG.pvfim):0;
   var BRINDE_MIN=599, BRINDE_NOME='UMA CAMISETA SORTIDA GRÁTIS';
   var AVISOS=[
     ['🎁 '+BRINDE_NOME+' NAS COMPRAS ACIMA DE R$599',''],
@@ -45,7 +54,13 @@
 '.cwlg-in .cwlg-b{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:rotateY(180deg) translateZ(4px);pointer-events:none}',
 '.cwlg:hover .cwlg-in{animation-play-state:paused}',
 '@keyframes cwlg-turn{0%,62%{transform:rotateY(0) rotateX(0)}70%{transform:rotateY(-14deg) rotateX(6deg)}86%{transform:rotateY(180deg) rotateX(-4deg)}94%,100%{transform:rotateY(360deg) rotateX(0)}}',
-'@media (prefers-reduced-motion:reduce){.cwtp-tr,.cwlg-in{animation:none}}'
+'.cwpv{display:none;align-items:center;justify-content:center;gap:10px;padding:11px 16px;white-space:nowrap;color:inherit;text-decoration:none}',
+'.cwtp.em-pv .cwtp-tr{display:none}.cwtp.em-pv .cwpv{display:flex}',
+'.cwpv b{display:inline-block;min-width:4.2ch;padding:4px 7px;background:#F4EEDF;color:#1A1A1A;font-variant-numeric:tabular-nums;letter-spacing:.04em}',
+'.cwpv-dot{width:8px;height:8px;border-radius:50%;background:#E0473C;animation:cwpv-p 1s ease-in-out infinite;flex:none}',
+'@keyframes cwpv-p{50%{opacity:.25}}',
+'.cwpv-sm{display:none}@media (max-width:600px){.cwpv-lg{display:none}.cwpv-sm{display:inline}.cwpv{gap:8px;padding:9px 12px}}',
+'@media (prefers-reduced-motion:reduce){.cwtp-tr,.cwlg-in,.cwpv-dot{animation:none}}'
 ].join('\n');document.head.appendChild(css);
   var GIFT='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 7h-2.2A3 3 0 0 0 12 3.8 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zm-6-2a1 1 0 1 1 0 2h-1V6a1 1 0 0 1 1-1zM9 5a1 1 0 0 1 1 1v1H9a1 1 0 0 1 0-2zM5 9h6v1H5zm1 3h5v7H6zm7 7v-7h5v7zm6-9h-6V9h6z"/></svg>';
   function ready(f){if(document.readyState!=='loading')f();else document.addEventListener('DOMContentLoaded',f)}
@@ -62,6 +77,16 @@
         for(var k=0;k<3;k++)AVISOS.forEach(function(a){var x=a[1]?document.createElement('a'):document.createElement('span');x.textContent=a[0];if(a[1]){x.href=a[1];if(r||k)x.tabIndex=-1}it.appendChild(x);var d=document.createElement('i');d.className='cwtp-dot';it.appendChild(d)});
         tr.appendChild(it)}
       bar.appendChild(tr);
+      if(COR)bar.style.background=COR;
+      if(PV&&PVFIM>PV){
+        var pv=document.createElement('a');pv.className='cwpv';pv.href='/acessorios/bones/';
+        pv.innerHTML='<i class="cwpv-dot" aria-hidden="true"></i><span class="cwpv-lg">ACESSO ANTECIPADO DE MEMBROS · PREÇO EXCLUSIVO ACABA EM</span><span class="cwpv-sm">PREÇO DE MEMBRO ACABA EM</span><b>30:00</b>';
+        bar.appendChild(pv);var pvb=pv.querySelector('b');
+        var tique=function(){var t=Date.now()+DESVIO,on=t>=PV&&t<PVFIM;bar.classList.toggle('em-pv',on);
+          if(on){var r=Math.ceil((PVFIM-t)/1000),m=Math.floor(r/60),s2=r%60;pvb.textContent=(m<10?'0':'')+m+':'+(s2<10?'0':'')+s2;pv.setAttribute('aria-label','Pré-venda de membros: preço exclusivo acaba em '+m+' minutos')}
+          return t<PVFIM};
+        if(tique()){var pvi=setInterval(function(){if(!tique())clearInterval(pvi)},1000)}
+      }
       var g=document.createElement('div');g.className='cwtg';g.hidden=true;g.setAttribute('aria-live','polite');g.innerHTML='<span class="cwtg-t"></span><div class="cwtg-bar"><i></i></div>';
       hd.parentNode.insertBefore(bar,hd);hd.parentNode.insertBefore(g,hd);
       /* depois que o tema monta a parte fixa do cabeçalho, levamos avisos + faixa para dentro dela:
