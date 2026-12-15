@@ -4,11 +4,24 @@
 (function(){
 var me=document.currentScript||document.querySelector('script[src*="expositor.js"]');
 var B=me&&me.src?me.src.replace(/expositor\.js.*$/,''):'https://crosswalkco.github.io/midia/';
-var BONES=[
+var BONES=[ /* do mais caro para o mais barato */
  {f:'branco',n:'BONÉ SIX-PANEL PASSE POR ISSO OFFWHITE/CAPUCCINO',c:'PASSE POR ISSO',h:'bone-six-panel-passe-por-isso-offwhite-capuccino'},
- {f:'verde',n:'BONÉ FIVE-PANEL TECH TAG VERDE',c:'TECH TAG VERDE',h:'bone-five-panel-tech-tag-verde'},
- {f:'preto',n:'BONÉ FIVE-PANEL REDINHA SO WHAT? PRETO',c:'REDINHA SO WHAT?',h:'bone-five-panel-redinha-so-what-preto'}
+ {f:'preto',n:'BONÉ FIVE-PANEL REDINHA SO WHAT? PRETO',c:'REDINHA SO WHAT?',h:'bone-five-panel-redinha-so-what-preto'},
+ {f:'verde',n:'BONÉ FIVE-PANEL TECH TAG VERDE',c:'TECH TAG VERDE',h:'bone-five-panel-tech-tag-verde'}
 ];
+/* ordem dos bonés nas listas de produtos (home e categoria): novos do mais caro ao mais barato, Pantera no fim */
+var ORDEM=['386820179','386820101','386819874','378235818'];
+function ordena(){
+ var pais=[];[].forEach.call(document.querySelectorAll('.js-item-product[data-product-id]'),function(c){if(ORDEM.indexOf(c.getAttribute('data-product-id'))>-1&&pais.indexOf(c.parentNode)<0)pais.push(c.parentNode)});
+ pais.forEach(function(p){var cs=[].filter.call(p.children,function(c){return c.matches&&c.matches('.js-item-product[data-product-id]')});
+  var dos=cs.filter(function(c){return ORDEM.indexOf(c.getAttribute('data-product-id'))>-1});if(dos.length<2)return;
+  var certo=dos.slice().sort(function(a,b){return ORDEM.indexOf(a.getAttribute('data-product-id'))-ORDEM.indexOf(b.getAttribute('data-product-id'))});
+  if(certo.every(function(c,i){return c===dos[i]}))return;
+  /* troca só as posições ocupadas pelos bonés: o resto da lista fica onde está */
+  var marcas=dos.map(function(c){var m=document.createComment('cw');p.insertBefore(m,c);return m});
+  certo.forEach(function(c,i){p.insertBefore(c,marcas[i])});marcas.forEach(function(m){p.removeChild(m)})})}
+ordena();if(document.readyState!=='complete')window.addEventListener('load',ordena);
+var tOrd;new MutationObserver(function(){clearTimeout(tOrd);tOrd=setTimeout(ordena,150)}).observe(document.documentElement,{childList:true,subtree:true});
 function monta(){
  var box=document.getElementById('cwa-box');if(!box||document.getElementById('cwx'))return !!box;
  var st=document.createElement('style');st.textContent=
