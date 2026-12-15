@@ -12,7 +12,9 @@ var BONES=[
 function monta(){
  var box=document.getElementById('cwa-box');if(!box||document.getElementById('cwx'))return !!box;
  var st=document.createElement('style');st.textContent=
- '.cwx{position:relative;padding:18px 12px 0;text-align:center}'+
+ /* sem o título "ARARA CROSSWALK" e a frase de instrução: o expositor abre a seção (a dica ARRASTE fica embaixo da arara) */
+ '#cwa-home .cwa-topo{display:none}'+
+ '.cwx{position:relative;padding:36px 12px 0;text-align:center}'+
  '.cwx-tag{display:inline-block;font-size:11px;letter-spacing:.3em;color:#5F6043;font-weight:700;margin-bottom:6px}'+
  '.cwx-fila{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:clamp(6px,4vw,56px);max-width:860px;margin:0 auto;padding-bottom:56px}'+
  /* bancada de madeira onde os suportes ficam */
