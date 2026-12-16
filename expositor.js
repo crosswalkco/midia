@@ -61,3 +61,17 @@ function monta(){
  return true}
 if(!monta()){var t=0,iv=setInterval(function(){if(monta()||++t>60)clearInterval(iv)},500)}
 })();
+/* MENU: põe "BONÉS" (/acessorios/bones/) logo depois de INÍCIO no menu do topo (PC e celular). Não mexe no rodapé.
+   Para tirar: apague este bloco. */
+(function(){
+ var URL='/acessorios/bones/',NOME='BONÉS';
+ function poe(){
+  [].forEach.call(document.querySelectorAll('.js-nav-desktop-list > li, .modal-nav-main .nav-list > .nav-item'),function(it){
+   var a=it.querySelector('a');if(!a||!/^\s*IN[IÍ]CIO\s*$/i.test(a.textContent))return;
+   var nx=it.nextElementSibling;if(nx&&nx.hasAttribute('data-cwbones'))return;
+   var c=it.cloneNode(true);c.setAttribute('data-cwbones','1');
+   var ca=c.querySelector('a');ca.href=URL;ca.textContent=NOME;
+   ca.classList.toggle('selected',location.pathname.indexOf(URL)===0);
+   it.parentNode.insertBefore(c,nx)})}
+ poe();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',poe);window.addEventListener('load',poe);
+})();
