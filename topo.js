@@ -1,8 +1,8 @@
 /* Topo da Crosswalk (rodada 2), carregado em todas as páginas pela seção 'cw_topo' do cabeçalho:
    1) barra de avisos em destaque, correndo (substitui a barra de avisos padrão, que ficou oculta);
-   2) brinde: barra de progresso até BRINDE_MIN no topo, no carrinho e na página de produto;
+   2) frete grátis (antes brinde): barra de progresso até BRINDE_MIN no topo, no carrinho e na página de produto;
    3) logo com animação 3D.
-   ATENÇÃO: o valor e o brinde abaixo são só TEXTO. Quem dá o brinde de verdade é a promoção da loja
+   ATENÇÃO: o valor e o benefício abaixo são só TEXTO. Quem dá o frete grátis de verdade é a promoção da loja
    (Marketing > Promoções). Os dois precisam combinar antes de publicar o tema. */
 (function(){
   if(window.__cwTopo)return;window.__cwTopo=1;
@@ -15,10 +15,10 @@
   function hora(q){return new Date(q+(q.length<=16?':00-03:00':'')).getTime()}
   var DESVIO=0;try{var qa=new URLSearchParams(location.search).get('agora');if(qa)DESVIO=hora(qa)-Date.now()}catch(e){}
   var PV=CFG.pv?hora(CFG.pv):0,PVFIM=CFG.pvfim?hora(CFG.pvfim):0;
-  var BRINDE_MIN=599, BRINDE_NOME='UMA CAMISETA SORTIDA GRÁTIS';
+  var BRINDE_MIN=459, BRINDE_NOME='FRETE GRÁTIS'; /* desde 16/12/2026: frete grátis acima de R$459 (antes: camiseta sortida grátis acima de R$599) */
   var AVISOS=[
-    ['🎁 '+BRINDE_NOME+' NAS COMPRAS ACIMA DE R$599',''],
-    ['FRETE FIXO R$9,90 PARA TODO O BRASIL',''],
+    ['🚚 FRETE GRÁTIS PARA TODO O BRASIL ACIMA DE R$459',''],
+    ['ABAIXO DE R$459, FRETE FIXO DE R$9,90',''],
     ['RASPE E GANHE UM DESCONTO SURPRESA',''],
     ['SEJA MEMBRO: ACESSO ANTECIPADO AOS DROPS','/seja-um-membro/']
   ];
@@ -62,7 +62,7 @@
 '.cwpv-sm{display:none}@media (max-width:600px){.cwpv-lg{display:none}.cwpv-sm{display:inline}.cwpv{gap:8px;padding:9px 12px}}',
 '@media (prefers-reduced-motion:reduce){.cwtp-tr,.cwlg-in,.cwpv-dot{animation:none}}'
 ].join('\n');document.head.appendChild(css);
-  var GIFT='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 7h-2.2A3 3 0 0 0 12 3.8 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zm-6-2a1 1 0 1 1 0 2h-1V6a1 1 0 0 1 1-1zM9 5a1 1 0 0 1 1 1v1H9a1 1 0 0 1 0-2zM5 9h6v1H5zm1 3h5v7H6zm7 7v-7h5v7zm6-9h-6V9h6z"/></svg>';
+  var GIFT='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5h11v3h3.4l3.6 4.2V17h-2.1a2.5 2.5 0 0 1-4.8 0H9.9a2.5 2.5 0 0 1-4.8 0H3V5zm11 5v3.2h5.2L17 10.6V10h-3zM7.5 15.8a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm8.6 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>';
   function ready(f){if(document.readyState!=='loading')f();else document.addEventListener('DOMContentLoaded',f)}
   function subtotal(){var v=null;try{if(window.LS&&LS.cart&&typeof LS.cart.subtotal==='number')v=LS.cart.subtotal/100}catch(e){}
     if(v===null){var e=document.querySelector('.js-cart-subtotal[data-priceraw]');if(e)v=(+e.getAttribute('data-priceraw')||0)/100}return v||0}
@@ -111,14 +111,14 @@
     });
     /* 2) brinde */
     function bloco(sub,msg){var pct=Math.min(100,sub/BRINDE_MIN*100),ok=sub>=BRINDE_MIN;
-      var t=ok?'<strong>Você ganhou '+BRINDE_NOME.toLowerCase()+'!</strong> Ela vai junto no seu pedido.':(msg||'Faltam <strong>'+brl(BRINDE_MIN-sub)+'</strong> para você ganhar <strong>'+BRINDE_NOME.toLowerCase()+'</strong>.');
-      return {ok:ok,html:'<div class="cwgb-t">'+GIFT+'<div>'+t+'</div></div><div class="cwgb-bar" role="progressbar" aria-label="Progresso até o brinde" aria-valuemin="0" aria-valuemax="'+BRINDE_MIN+'" aria-valuenow="'+Math.round(Math.min(sub,BRINDE_MIN))+'"><i style="width:'+pct+'%"></i></div><div class="cwgb-l"><span>'+(sub>0?'No carrinho: '+brl(sub):'Carrinho vazio')+'</span><span>'+brl(BRINDE_MIN)+' = brinde</span></div>'}}
+      var t=ok?'<strong>Você ganhou '+BRINDE_NOME.toLowerCase()+'!</strong> Ele já vale para este pedido.':(msg||'Faltam <strong>'+brl(BRINDE_MIN-sub)+'</strong> para você ganhar <strong>'+BRINDE_NOME.toLowerCase()+'</strong>.');
+      return {ok:ok,html:'<div class="cwgb-t">'+GIFT+'<div>'+t+'</div></div><div class="cwgb-bar" role="progressbar" aria-label="Progresso até o frete grátis" aria-valuemin="0" aria-valuemax="'+BRINDE_MIN+'" aria-valuenow="'+Math.round(Math.min(sub,BRINDE_MIN))+'"><i style="width:'+pct+'%"></i></div><div class="cwgb-l"><span>'+(sub>0?'No carrinho: '+brl(sub):'Carrinho vazio')+'</span><span>'+brl(BRINDE_MIN)+' = frete grátis</span></div>'}}
     function pinta(el,b,extra){el.className='cwgb'+(extra?' '+extra:'')+(b.ok?' ok':'');if(el.__h!==b.html){el.innerHTML=b.html;el.__h=b.html}}
     var ultimo=-1,nome=BRINDE_NOME.toLowerCase();
     function atualiza(){
       var sub=subtotal();
       /* topo */
-      var g=document.querySelector('.cwtg');if(g){if(sub>0){g.hidden=false;var falta=BRINDE_MIN-sub;g.querySelector('.cwtg-t').innerHTML=falta>0?'Faltam <b>'+brl(falta)+'</b><span class="cwtg-lg"> para ganhar '+nome+'</span><span class="cwtg-sm"> para a camiseta grátis</span>':'🎉 Você ganhou '+nome+'!';g.querySelector('.cwtg-bar i').style.width=Math.min(100,sub/BRINDE_MIN*100)+'%'}else g.hidden=true}
+      var g=document.querySelector('.cwtg');if(g){if(sub>0){g.hidden=false;var falta=BRINDE_MIN-sub;g.querySelector('.cwtg-t').innerHTML=falta>0?'Faltam <b>'+brl(falta)+'</b><span class="cwtg-lg"> para ganhar '+nome+'</span><span class="cwtg-sm"> para o frete grátis</span>':'🎉 Você ganhou '+nome+'!';g.querySelector('.cwtg-bar i').style.width=Math.min(100,sub/BRINDE_MIN*100)+'%'}else g.hidden=true}
       /* carrinho (gaveta e página) */
       [].forEach.call(document.querySelectorAll('.cart-row'),function(row){var el=row.querySelector('.cwgb');if(!el){el=document.createElement('div');row.insertBefore(el,row.firstChild)}
         if(sub>0){el.style.display='';pinta(el,bloco(sub))}else el.style.display='none'});
