@@ -78,7 +78,14 @@
       "id": "pantera-bar-ficamos-por-escolha-preta",
       "produto": "CAMISETA CROSSWALK X PANTERA FICAMOS POR ESCOLHA PRETA",
       "link": "/produtos/camiseta-crosswalk-x-pantera-ficamos-por-escolha-preta/",
-      "h": "camiseta-crosswalk-x-pantera-ficamos-por-escolha-preta"
+      "h": "camiseta-crosswalk-x-pantera-ficamos-por-escolha-preta",
+      "mais": [
+        {
+          "produto": "BONÉ SIX-PANEL CROSSWALK X PANTERA ORIGINAIS DE RIBEIRÃO PRETO OFFWHITE/VINHO",
+          "link": "/produtos/bone-6-panel-crosswalk-x-pantera-originais-de-ribeirao-preto-offwhite-vinho/",
+          "h": "bone-6-panel-crosswalk-x-pantera-originais-de-ribeirao-preto-offwhite-vinho"
+        }
+      ]
     },
     {
       "id": "fernanda-baby-tee-refresh-offwhite",

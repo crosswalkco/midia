@@ -65,7 +65,10 @@
         var v=el('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='none';v.poster=B+'stories/'+s.id+'.jpg';v.src=B+'stories/'+s.id+'.mp4';
         m.appendChild(v);it.appendChild(m);
         var p=el('a','cwso-p');p.href=link(s.link);var t=thumb(s);if(t){var im=el('img');im.src=t;im.alt='';im.loading='lazy';p.appendChild(im)}
-        p.appendChild(el('span','',s.produto||''));p.appendChild(el('i','','›'));it.appendChild(p);row.appendChild(it)});
+        p.appendChild(el('span','',s.produto||''));p.appendChild(el('i','','›'));it.appendChild(p);
+        /* "mais" no stories.json: outros produtos que aparecem no mesmo vídeo (um cartão a mais para cada) */
+        (s.mais||[]).forEach(function(x){var q=el('a','cwso-p');q.href=link(x.link);var tx=thumb(x);if(tx){var iq=el('img');iq.src=tx;iq.alt='';iq.loading='lazy';q.appendChild(iq)}q.appendChild(el('span','',x.produto||''));q.appendChild(el('i','','›'));it.appendChild(q)});
+        row.appendChild(it)});
       if(V.length>2){var nav=el('div','cwso-nav');[['-1','‹','Vídeos anteriores'],['1','›','Próximos vídeos']].forEach(function(b){var bt=el('button','cwso-b',b[1]);bt.type='button';bt.setAttribute('aria-label',b[2]);bt.addEventListener('click',function(){row.scrollBy({left:(+b[0])*row.clientWidth*.8,behavior:'smooth'})});nav.appendChild(bt)});var sub=el('div','cwso-sub');sub.appendChild(el('span'));sub.appendChild(nav);root.appendChild(sub)}
       root.appendChild(row);
       if(LOOP){var itens=row.children,larg=function(){return itens[V.length].offsetLeft-itens[0].offsetLeft},
