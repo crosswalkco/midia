@@ -59,9 +59,21 @@
         "id": "stay-away-preta-2",
         "arroba": ""
       }
+    ],
+    "camiseta-crosswalk-x-pantera-ficamos-por-escolha-preta": [
+      {
+        "id": "pantera-bar-ficamos-por-escolha-preta",
+        "arroba": ""
+      }
     ]
   },
   "home": [
+    {
+      "id": "pantera-bar-ficamos-por-escolha-preta",
+      "produto": "CAMISETA CROSSWALK X PANTERA FICAMOS POR ESCOLHA PRETA",
+      "link": "/produtos/camiseta-crosswalk-x-pantera-ficamos-por-escolha-preta/",
+      "h": "camiseta-crosswalk-x-pantera-ficamos-por-escolha-preta"
+    },
     {
       "id": "fernanda-baby-tee-refresh-offwhite",
       "produto": "BABY TEE REFRESH OFFWHITE",
