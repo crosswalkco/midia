@@ -16,6 +16,7 @@
   if(st.p>11){st.p=11;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}} /* desde 15/12/2026 o máximo é 11% (cupons de 12% a 15% desativados) */
   function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
   if(/\/(checkout|carrinho|cart|account|conta)/.test(location.pathname))return;
+  if(/\/seja-um-membro\/?/.test(location.pathname))return; /* página de membros: sem raspadinha nem botão (20/12/2026) */
   if(/[?&]raspadinha\b/.test(location.search)){st={};save();try{localStorage.removeItem('cw_rasp');sessionStorage.removeItem('cw_rasp3_s')}catch(e){}} /* ?raspadinha=1 mostra de novo (para conferir) */
   function sorteia(){var t=0,k,r;for(k in PESOS)t+=PESOS[k];r=Math.random()*t;for(k in PESOS){r-=PESOS[k];if(r<0)return +k}return 5}
   /* códigos difíceis de adivinhar, um por faixa; guardados embaralhados */
