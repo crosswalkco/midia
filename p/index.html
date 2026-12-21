@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1A1A1A">
+<title>Suas vendas | Crosswalk</title>
+<style>
+:root{--ink:#1A1A1A;--bg:#F4EEDF;--red:#B51F1F;--mut:#5f594c;--line:#d9d1bd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+header{background:var(--ink);padding:18px 20px;text-align:center}
+header img{filter:invert(1);height:30px;width:auto;display:inline-block;vertical-align:middle}
+main{max-width:520px;margin:0 auto;padding:26px 20px 48px}
+h1{font-size:22px;line-height:1.25;margin:0 0 20px}
+h2{font-size:16px;margin:32px 0 4px}
+p{margin:0}
+.cup{background:var(--ink);color:#fff;border-radius:12px;padding:16px 16px 16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cup span{display:block;font-size:13px;color:#cfc8b8}
+.cup b{font-size:26px;letter-spacing:.02em;overflow-wrap:anywhere;line-height:1.2}
+button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 18px;border:0;border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;flex:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.num{display:flex;align-items:baseline;gap:12px;margin:30px 0 14px}
+.num b{font-size:76px;line-height:.9;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.num span{font-size:18px;font-weight:700}
+.bar{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.bar i{height:16px;background:var(--line);border-radius:3px}
+.bar i.on{background:var(--red)}
+.leg{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;font-size:13px;color:var(--mut);margin-top:6px;font-weight:700}
+.leg span{text-align:right;white-space:nowrap}
+.falta{margin-top:14px;font-size:17px;font-weight:700}
+.pr{border-top:1px solid var(--line);padding:14px 0}
+.pr:last-of-type{border-bottom:1px solid var(--line)}
+.pr b{display:block}
+.pr p{color:var(--mut);font-size:15px}
+.pr.ok p{color:var(--red);font-weight:700}
+.como{color:var(--mut);font-size:15px;margin-top:6px}
+.como+.como{margin-top:10px}
+.site{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:28px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;border-radius:8px}
+.at{margin-top:18px;font-size:14px;color:var(--mut);text-align:center}
+.msg{padding:40px 0;text-align:center}
+.msg p{color:var(--mut);margin-top:8px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><img src="logo.png" alt="Crosswalk" width="134" height="30"></header>
+<main>
+  <section id="msg" class="msg" aria-live="polite"><h1 id="mt">Carregando suas vendas…</h1><p id="mp"></p></section>
+  <section id="ok" hidden>
+    <h1 id="ola"></h1>
+    <div class="cup"><div><span>Seu cupom, 10% de desconto</span><b id="cup"></b></div><button type="button" id="copiar">Copiar</button></div>
+    <div class="num"><b id="n"></b><span id="nl"></span></div>
+    <div class="bar" id="bar" aria-hidden="true"></div>
+    <div class="leg" aria-hidden="true"><span></span><span></span><span>R$ 50</span><span></span><span></span><span></span><span></span><span></span><span></span><span>Produto</span></div>
+    <p class="falta" id="falta"></p>
+    <h2>Seus prêmios</h2>
+    <div class="pr" id="p1"><b>R$ 50 para gastar no site</b><p></p></div>
+    <div class="pr" id="p2"><b>1 produto à sua escolha</b><p></p></div>
+    <h2>Como a conta é feita</h2>
+    <p class="como">O número acima mostra quantas vezes seu cupom foi usado no site. O prêmio é liberado depois da conferência: o pedido precisa estar pago e ter 7 dias da entrega, e suas próprias compras não contam.</p>
+    <p class="como">As vendas vão somando e não expiram.</p>
+    <a class="site" href="https://www.crosswalk.com.br/" rel="noopener">Ver as peças no site</a>
+    <p class="at" id="at"></p>
+  </section>
+</main>
+<script>
+(async()=>{
+  const $=i=>document.getElementById(i),aviso=(t,p)=>{$('ok').hidden=true;$('msg').hidden=false;$('mt').textContent=t;$('mp').textContent=p||''};
+  addEventListener('hashchange',()=>location.reload());
+  const m=/^#([A-Z0-9]{3,20})\.([A-Za-z0-9]{20,40})$/.exec(location.hash);
+  if(!m)return aviso('Este link está incompleto','Abra de novo pelo link que a Crosswalk mandou no seu WhatsApp.');
+  const sha=s=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  const vendas=n=>n===1?'1 venda':n+' vendas';
+  let d=null,em='';
+  try{
+    const id=[...new Uint8Array(await sha('i:'+m[2]))].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24),t='?t='+Date.now();
+    const [r,a]=await Promise.all([fetch('d/'+id+'.json'+t,{cache:'no-store'}),fetch('atualizado.json'+t,{cache:'no-store'}).catch(()=>null)]);
+    if(r.ok){const j=await r.json(),k=await crypto.subtle.importKey('raw',await sha('k:'+m[2]),'AES-CBC',false,['decrypt']);
+      d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-CBC',iv:b64(j.iv)},k,b64(j.d))));
+      if(a&&a.ok)em=(await a.json()).em||''}
+    else if(r.status!==404)throw 0;
+  }catch(e){return aviso('Não consegui abrir suas vendas agora','Confira sua internet e tente de novo em alguns minutos.')}
+  const novo=!d;d=d||{nome:'',cupom:m[1],usos:0,vale:0,prod:0};
+  const u=d.usos,r=u%10,c=Math.floor(u/10),v=u>=3?Math.floor((u-3)/10)+1:0;
+  $('ola').textContent=d.nome?'Oi, '+d.nome+'! Estas são suas vendas':'Estas são suas vendas';
+  $('cup').textContent=d.cupom;$('n').textContent=u;$('nl').textContent=u===1?'venda':'vendas';
+  for(let i=1;i<=10;i++){const x=document.createElement('i');if(i<=r)x.className='on';$('bar').append(x)}
+  const f=r<3?3-r:10-r;
+  $('falta').textContent=(c?'Você já passou de '+vendas(c*10)+'! ':'')+(f===1?'Falta 1 venda':'Faltam '+f+' vendas')+(r<3?' para ganhar R$ 50 para gastar no site.':' para ganhar 1 produto à sua escolha.');
+  const pr=(el,g,e,alvo)=>{const p=$(el).querySelector('p');
+    if(g>e){$(el).classList.add('ok');p.textContent=(g-e>1?'Você ganhou '+(g-e)+'! ':'Você ganhou! ')+'Estamos conferindo as vendas para liberar.'}
+    else p.textContent=(e?(e===1?'1 entregue. ':e+' entregues. ')+'O próximo sai com ':'Sai com ')+vendas(alvo)+'.'};
+  pr('p1',v,d.vale,v*10+3);pr('p2',c,d.prod,(c+1)*10);
+  $('at').textContent=novo?'Cupom novo: a primeira contagem aparece aqui em até um dia.':em?'Atualizado em '+em+'. Os números mudam uma vez por dia.':'Os números mudam uma vez por dia.';
+  $('copiar').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(d.cupom);b.textContent='Copiado'}catch(x){const s=getSelection();s.selectAllChildren($('cup'));b.textContent='Selecionado'}setTimeout(()=>b.textContent='Copiar',2000)};
+  $('msg').hidden=true;$('ok').hidden=false;
+})();
+</script>
+</body>
+</html>

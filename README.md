@@ -13,3 +13,5 @@ Vídeos dos stories e do carrossel da home de crosswalk.com.br. A lista fica em 
 - `raspadinha.js`, `tamanho.js`: raspadinha de cupom e calculadora de tamanho
 
 Para desfazer qualquer mudança, use o histórico de commits deste repositório.
+
+- `p/`: página de vendas dos parceiros de cupom. `p/d/` guarda o placar de cada um, criptografado; só o link individual abre. Atualizado todo dia pela tarefa agendada "Crosswalk: vendas dos parceiros"
