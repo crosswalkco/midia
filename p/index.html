@@ -103,6 +103,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
     else if(r.status!==404)throw 0;
   }catch(e){return aviso('Não consegui abrir suas vendas agora','Confira sua internet e tente de novo em alguns minutos.')}
   const novo=!d;d=d||{nome:'',cupom:m[1],usos:0,vale:0,prod:0};
+  if(novo){$('ola').textContent='Seu cupom está ativo';$('cup').textContent=m[1];$('pz').hidden=true;$('dz').hidden=true;$('n').parentElement.hidden=true;
+    $('at').textContent='Cupom novo: suas vendas aparecem aqui em até um dia.';
+    $('copiar').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(m[1]);b.textContent='Copiado'}catch(x){const s=getSelection();s.selectAllChildren($('cup'));b.textContent='Selecionado'}setTimeout(()=>b.textContent='Copiar',2000)};
+    $('msg').hidden=true;$('ok').hidden=false;return}
   const brl=c=>'R$ '+(c/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),dt=s=>s.slice(8,10)+'/'+s.slice(5,7);
   if(d.m===1){
     $('ola').textContent=d.nome?'Oi, '+d.nome+'! Estas são suas vendas':'Estas são suas vendas';
