@@ -77,7 +77,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
     <h2>Suas comissões</h2>
     <div class="lst" id="dl"></div>
     <h2>Como a conta é feita</h2>
-    <p class="como">Você ganha 5% do valor de cada pedido feito com o seu cupom e aprovado. A comissão é liberada 7 dias depois da aprovação do pedido e paga por Pix. Suas próprias compras não contam.</p>
+    <p class="como">Você ganha 5% do valor de cada pedido feito com o seu cupom e aprovado. A comissão é liberada 7 dias depois que o cliente recebe o pedido e é paga por Pix. Suas próprias compras não contam.</p>
     <p class="como" id="dc"></p>
     </div>
     <p class="como">As vendas vão somando e não expiram.</p>
@@ -110,7 +110,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
     $('dg').textContent=d.usos||0;$('dp').textContent=brl(d.pg||0);$('dr').textContent=brl(Math.max(0,(d.lib||0)-(d.pg||0)));$('de').textContent=brl(Math.max(0,(d.g||0)-(d.lib||0)));
     const hj=new Date().toISOString().slice(0,10),ps=(d.ps||[]).slice().reverse();
     $('dl').innerHTML='';if(!ps.length){const x=document.createElement('div');x.innerHTML='<span>Nenhuma comissão ainda. A primeira aparece aqui depois da conferência do pedido.</span>';$('dl').append(x)}
-    ps.forEach(([c,l])=>{const x=document.createElement('div'),a=document.createElement('b'),b=document.createElement('span');a.textContent=brl(c);b.textContent=l<=hj?'liberada':'libera em '+dt(l);x.append(a,b);$('dl').append(x)});
+    ps.forEach(([c,l])=>{const x=document.createElement('div'),a=document.createElement('b'),b=document.createElement('span');a.textContent=brl(c);b.textContent=l<=hj?'liberada':'aguardando 7 dias da entrega';x.append(a,b);$('dl').append(x)});
     const fl=(d.usos||0)-(d.nv||0);$('dc').textContent=vendas(d.usos||0)+' no cupom'+(fl>0?', '+(fl===1?'1 ainda em conferência.':fl+' ainda em conferência.'):'.');
     $('pz').hidden=true;$('dz').hidden=false;
     $('at').textContent=em?'Atualizado em '+em+'. Os números mudam uma vez por dia.':'Os números mudam uma vez por dia.';
