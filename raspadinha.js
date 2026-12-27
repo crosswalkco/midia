@@ -23,6 +23,12 @@
   var CODS={"5":"NS1QU1A5Vi1XQw==","6":"Ni05VEhXVC1XQw==","7":"Ny1NNVdCWi1XQw==","8":"OC1EVFdFSC1XQw==","9":"OS02RVdNRi1XQw==","10":"MDEtSEZLTkQtV0M=","11":"MTEtMjI5UVgtV0M=","12":"MjEtWUpVREotV0M=","13":"MzEtRlQ2UVItV0M=","14":"NDEtQ1czQjUtV0M=","15":"NTEtQkVQQTUtV0M="};
   function codigo(p){try{return atob(CODS[p]).split('').reverse().join('')}catch(e){return ''}}
   function aplica(p){try{fetch('/discount/'+codigo(p),{credentials:'include',redirect:'follow'}).catch(function(){})}catch(e){}}
+  /* entrou por um link de desconto (/discount/CODIGO): a Nuvemshop grava o cookie queryCoupon. Essa pessoa já tem cupom,
+     então a raspadinha (janela, botão e aviso do topo) não aparece para ela por 30 dias (27/12/2026). Cupons da própria raspadinha não contam. */
+  (function(){var m=document.cookie.match(/(?:^|; )queryCoupon=([^;]*)/),c=m?decodeURIComponent(m[1]).toUpperCase():'',meus=false;
+    for(var k in CODS)if(codigo(k)===c)meus=true;
+    if(c&&!meus&&!st.p){st.link=Date.now();save()}})();
+  if(!st.p&&st.link&&Date.now()-st.link<30*864e5)return;
   var css=document.createElement('style');css.textContent=[
 '.cwr3{position:fixed;inset:0;z-index:99997;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px}',
 '.cwr3[hidden],.cwr3 [hidden],.cwr3-pill[hidden]{display:none!important}',

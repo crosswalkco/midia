@@ -23,6 +23,7 @@
     ['SEJA MEMBRO: ACESSO ANTECIPADO AOS DROPS','/seja-um-membro/']
   ];
   if(/\/seja-um-membro\/?/.test(location.pathname))AVISOS=AVISOS.filter(function(a){return !/^RASPE/.test(a[0])}); /* lá a raspadinha não abre */
+  try{var cwr=JSON.parse(localStorage.getItem('cw_rasp3')||'{}');if(/(?:^|; )queryCoupon=/.test(document.cookie)||(!cwr.p&&cwr.link&&Date.now()-cwr.link<30*864e5))AVISOS=AVISOS.filter(function(a){return !/^RASPE/.test(a[0])})}catch(e){} /* veio por link de cupom: sem chamada da raspadinha */
   function brl(v){return 'R$'+v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
   var css=document.createElement('style');css.textContent=[
 /* barra de avisos */
