@@ -42,6 +42,15 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 .at{margin-top:18px;font-size:14px;color:var(--mut);text-align:center}
 .msg{padding:40px 0;text-align:center}
 .msg p{color:var(--mut);margin-top:8px}
+.din{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.din div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.din span{display:block;font-size:13px;color:var(--mut)}
+.din b{font-size:22px;font-variant-numeric:tabular-nums}
+.din .rec b{color:var(--red)}
+.lst{margin-top:6px}
+.lst div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+.lst div:last-child{border-bottom:1px solid var(--line)}
+.lst span{color:var(--mut)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -53,6 +62,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
     <h1 id="ola"></h1>
     <div class="cup"><div><span>Seu cupom, 10% de desconto</span><b id="cup"></b></div><button type="button" id="copiar">Copiar</button></div>
     <div class="num"><b id="n"></b><span id="nl"></span></div>
+    <div id="pz">
     <div class="bar" id="bar" aria-hidden="true"></div>
     <div class="leg" aria-hidden="true"><span></span><span></span><span>R$ 50</span><span></span><span></span><span></span><span></span><span></span><span></span><span>Produto</span></div>
     <p class="falta" id="falta"></p>
@@ -61,6 +71,15 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
     <div class="pr" id="p2"><b>1 produto à sua escolha</b><p></p></div>
     <h2>Como a conta é feita</h2>
     <p class="como">O número acima mostra quantas vezes seu cupom foi usado no site. O prêmio é liberado depois da conferência: o pedido precisa estar pago e ter 7 dias da entrega, e suas próprias compras não contam.</p>
+    </div>
+    <div id="dz" hidden>
+    <div class="din"><div><span>Vendas no cupom</span><b id="dg"></b></div><div><span>Já recebido</span><b id="dp"></b></div><div class="rec"><span>Liberado para receber</span><b id="dr"></b></div><div><span>Liberando nos próximos dias</span><b id="de"></b></div></div>
+    <h2>Suas comissões</h2>
+    <div class="lst" id="dl"></div>
+    <h2>Como a conta é feita</h2>
+    <p class="como">Você ganha 5% do valor de cada pedido feito com o seu cupom e aprovado. A comissão é liberada 7 dias depois da aprovação do pedido e paga por Pix. Suas próprias compras não contam.</p>
+    <p class="como" id="dc"></p>
+    </div>
     <p class="como">As vendas vão somando e não expiram.</p>
     <a class="site" href="https://www.crosswalk.com.br/" rel="noopener">Ver as peças no site</a>
     <p class="at" id="at"></p>
@@ -84,6 +103,19 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
     else if(r.status!==404)throw 0;
   }catch(e){return aviso('Não consegui abrir suas vendas agora','Confira sua internet e tente de novo em alguns minutos.')}
   const novo=!d;d=d||{nome:'',cupom:m[1],usos:0,vale:0,prod:0};
+  const brl=c=>'R$ '+(c/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),dt=s=>s.slice(8,10)+'/'+s.slice(5,7);
+  if(d.m===1){
+    $('ola').textContent=d.nome?'Oi, '+d.nome+'! Estas são suas vendas':'Estas são suas vendas';
+    $('cup').textContent=d.cupom;$('n').textContent=brl(d.g||0);$('n').style.fontSize='clamp(44px,14vw,64px)';$('nl').textContent='de comissão';
+    $('dg').textContent=d.usos||0;$('dp').textContent=brl(d.pg||0);$('dr').textContent=brl(Math.max(0,(d.lib||0)-(d.pg||0)));$('de').textContent=brl(Math.max(0,(d.g||0)-(d.lib||0)));
+    const hj=new Date().toISOString().slice(0,10),ps=(d.ps||[]).slice().reverse();
+    $('dl').innerHTML='';if(!ps.length){const x=document.createElement('div');x.innerHTML='<span>Nenhuma comissão ainda. A primeira aparece aqui depois da conferência do pedido.</span>';$('dl').append(x)}
+    ps.forEach(([c,l])=>{const x=document.createElement('div'),a=document.createElement('b'),b=document.createElement('span');a.textContent=brl(c);b.textContent=l<=hj?'liberada':'libera em '+dt(l);x.append(a,b);$('dl').append(x)});
+    const fl=(d.usos||0)-(d.nv||0);$('dc').textContent=vendas(d.usos||0)+' no cupom'+(fl>0?', '+(fl===1?'1 ainda em conferência.':fl+' ainda em conferência.'):'.');
+    $('pz').hidden=true;$('dz').hidden=false;
+    $('at').textContent=em?'Atualizado em '+em+'. Os números mudam uma vez por dia.':'Os números mudam uma vez por dia.';
+    $('copiar').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(d.cupom);b.textContent='Copiado'}catch(x){const s=getSelection();s.selectAllChildren($('cup'));b.textContent='Selecionado'}setTimeout(()=>b.textContent='Copiar',2000)};
+    $('msg').hidden=true;$('ok').hidden=false;return}
   const u=d.usos,r=u%10,c=Math.floor(u/10),v=u>=3?Math.floor((u-3)/10)+1:0;
   $('ola').textContent=d.nome?'Oi, '+d.nome+'! Estas são suas vendas':'Estas são suas vendas';
   $('cup').textContent=d.cupom;$('n').textContent=u;$('nl').textContent=u===1?'venda':'vendas';
